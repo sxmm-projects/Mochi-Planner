@@ -1,0 +1,479 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>โมจิแพลนเนอร์</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff0f5;--c:#fff;--a:#d9467a;--t:#4a2b3a}
+body{margin:0;background:var(--bg);color:var(--t);font:16px Mali,sans-serif}
+main{max-width:480px;margin:auto;padding:12px 12px 90px}
+.c{background:var(--c);border-radius:18px;padding:12px;margin:10px 0}
+button,input,select,textarea{font:inherit;color:inherit;border:2px solid var(--a);border-radius:12px;padding:6px 10px;background:var(--c);max-width:100%;box-sizing:border-box}
+button{cursor:pointer}.p,nav .on{background:var(--a);color:#fff}
+.r{display:flex;gap:6px;align-items:center;margin:6px 0;flex-wrap:wrap}.r span{flex:1}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:4px;padding:8px;background:var(--c);justify-content:center}nav button{font-size:13px;padding:6px}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}.g button{padding:6px 0;border-width:1px;min-height:46px;font-size:13px}
+.done{text-decoration:line-through;opacity:.5}svg{display:block;margin:auto}textarea{width:100%}
+
+body{background:var(--bg)}
+main{max-width:1000px;padding:16px 14px 100px}
+.c{border-radius:24px;padding:16px;box-shadow:0 8px 20px #b5839a26,inset 0 2px 3px #fff8;margin:0 0 14px}
+button{border:0;box-shadow:0 3px 8px #b5839a33,inset 0 -3px 5px #0000000d}
+input,select,textarea{border:1px solid #e3cfe0}
+nav{overflow-x:auto;justify-content:flex-start;background:#e9ddf6;color:#4a3566}nav button{background:none;box-shadow:none;white-space:nowrap}nav .on{background:#a588d9;color:#fff}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:14px}.st .c{margin:0;color:#4a2b3a}.st b{display:block;font-size:30px}
+.two{display:grid;gap:14px}.i{font-size:30px}
+@media(min-width:800px){nav{top:12px;left:12px;bottom:12px;right:auto;width:180px;flex-direction:column;border-radius:28px;padding:14px;overflow:auto}nav button{text-align:left;font-size:16px;padding:12px}main{margin-left:220px;padding-bottom:16px}.two{grid-template-columns:3fr 2fr}}
+
+body{background:linear-gradient(#fbf6ff,#f3e4fb) fixed;font-size:15px}
+main,#n{box-sizing:border-box}main{max-width:430px;margin:auto;padding:14px 14px 110px}
+.c{border-radius:26px;background:#fffc;box-shadow:0 8px 24px #b48ad52b}
+button{border-radius:99px;background:#f4e6fd;box-shadow:none}.p{background:#e3a1f5;color:#fff}
+input,select,textarea{border-color:#ecd6f8;border-radius:99px}textarea{border-radius:20px}h2,h3{margin:6px 0;color:#7a5c99}
+nav,nav button{box-shadow:none}nav,#n{top:auto;left:50%;right:auto;bottom:12px;transform:translateX(-50%);width:min(400px,94%);height:auto;flex-direction:row;justify-content:space-around;border-radius:99px;background:#fffd;padding:8px;box-shadow:0 8px 24px #9b6cc044}
+nav button{font-size:12px;text-align:center;padding:6px 10px}nav .on{background:#e3a1f5}
+.scene{margin:-4px -4px 12px;border-radius:34px;overflow:hidden;box-shadow:0 10px 26px #b48ad555}.scene svg{width:100%;height:auto}
+.cards{display:flex;gap:10px;overflow-x:auto;margin-bottom:14px}.cards button{min-width:104px;border-radius:22px;padding:14px 8px;background:#fffb;font-size:13px}
+.g{gap:2px}.g button{background:none;border:0;border-radius:14px}.g .p{background:#e3a1f5}
+.yr{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}.yr .g{font-size:10px}
+@media(min-width:800px){main{margin:auto;padding-bottom:110px}nav{width:400px;padding:8px}}
+button{transition:transform .15s;background-image:linear-gradient(#fff8,#fff0);box-shadow:0 3px 0 #b48ad544}button:active{transform:translateY(3px) scale(.95);box-shadow:none}
+.p{background-color:#d889ee}
+.book{background:#fffdf7;border-left:14px solid #e3a1f5;border-radius:8px 24px 24px 8px;padding:12px;box-shadow:0 10px 24px #9b6cc044;color:#4a2b3a}
+.lines{border-radius:8px;border:0;line-height:28px;background:repeating-linear-gradient(#fffdf7 0 27px,#e8d5f2 27px 28px);background-attachment:local}
+#pad{width:100%;touch-action:none;border:2px dashed #e3a1f5;border-radius:16px;background:radial-gradient(#e8d5f2 1px,#fff 1px) 0 0/18px 18px}
+.pet{animation:bob 2.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}
+.pop{position:fixed;pointer-events:none;z-index:9;animation:pop .7s forwards}@keyframes pop{to{transform:translate(var(--x),-60px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pet,.pop{animation:none;display:block}.pop{display:none}}
+</style></head><body><main id="m"></main><nav id="n"></nav><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>
+const $=i=>document.getElementById(i),iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),today=()=>iso(new Date());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={tasks:[],habits:[],diary:{},coins:0,own:['pink'],theme:'pink',wear:''};
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+let USERS=read('mochiUsers',[]),CUR=(()=>{try{const v=sessionStorage.getItem('mochiGo');sessionStorage.removeItem('mochiGo');return v}catch(e){return null}})(),LANG=read('mochiLang','th');
+let ME=USERS.find(u=>u.id===CUR),KEY=ME?ME.id:'mochi_none';Object.assign(S,read(KEY,{}));if(ME)S.name=ME.name;
+const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const save=()=>{try{put(KEY,S)}catch(e){alert('บันทึกไม่ได้ พื้นที่อาจเต็ม')}};
+const THEMES={pink:['#fbf6ff','#fffc','#b566d2','#5b4a6b',0],mint:['#e9faf3','#fff','#15805f','#1e3d33',30],night:['#221d3a','#322b52','#8a6fe0','#f2eeff',50]};
+const ITEMS={bow:['🎀',20],hat:['🎩',35],crown:['👑',80],flower:['🌸',15]};
+const CATS={งาน:'🔵',เรียน:'🟣',ส่วนตัว:'🟢',นัด:'🟠'};
+let year_=false,month=false,tab='หน้าแรก',sel=today(),week=false,left=1500,timer=null,end=0;
+const PETS={bunny:['กระต่าย','#fff'],cat:['แมว','#ffd9a8'],dog:['หมา','#e8c39e'],bird:['นก','#aee1f9'],hamster:['แฮมสเตอร์','#f7c98b'],bear:['หมี','#c9a184']};
+function pet(){const k=S.kind||'bunny',f=PETS[k][1],o=`fill="${f}" stroke="#a87b86" stroke-width="3"`,lv=1+Math.floor(S.tasks.filter(t=>t.done).length/5);
+const ear={bunny:`<ellipse cx="52" cy="40" rx="13" ry="32" ${o}/><ellipse cx="98" cy="40" rx="13" ry="32" ${o}/>`,cat:`<path d="M28 75L32 25l38 27zM122 75l-4-50-38 27z" ${o}/>`,dog:`<ellipse cx="28" cy="80" rx="17" ry="36" fill="#b98562"/><ellipse cx="122" cy="80" rx="17" ry="36" fill="#b98562"/>`,bird:`<path d="M75 48q-22-35 0-30q22-12 6 30z" ${o}/>`,hamster:`<circle cx="36" cy="56" r="16" ${o}/><circle cx="114" cy="56" r="16" ${o}/>`,bear:`<circle cx="34" cy="55" r="21" ${o}/><circle cx="116" cy="55" r="21" ${o}/>`}[k];
+const top=k=='dog'?'':ear,side=k=='dog'?ear:'',mouth=k=='bird'?'<path d="M64 94h22l-11 15z" fill="#ffa62b"/>':'<path d="M65 97q5 8 10 0q5 8 10 0" fill="none" stroke="#432" stroke-width="3"/>';
+return `<svg class="pet" width="150" height="140" viewBox="0 0 150 140" role="img" aria-label="${PETS[k][0]}">${top}<ellipse cx="75" cy="90" rx="55" ry="45" ${o}/>${side}<circle cx="55" cy="85" r="6" fill="#432"/><circle cx="95" cy="85" r="6" fill="#432"/><circle cx="57" cy="83" r="2" fill="#fff"/><circle cx="97" cy="83" r="2" fill="#fff"/><circle cx="42" cy="101" r="8" fill="#ff9fb5" opacity=".7"/><circle cx="108" cy="101" r="8" fill="#ff9fb5" opacity=".7"/>${mouth}<text x="75" y="60" font-size="34" text-anchor="middle">${ITEMS[S.wear]?.[0]||''}</text></svg><div style="text-align:center">เลเวล ${lv} · 🪙 ${S.coins}</div>`}
+const face=(i)=>`<svg width="34" height="34" viewBox="0 0 40 40" aria-label="${['ดีมาก','ดี','เฉยๆ','เศร้า','หงุดหงิด'][i]}"><circle cx="20" cy="20" r="18" fill="${['#ffd86b','#ffc2d4','#d9d2f5','#b9ddf7','#ffad99'][i]}"/><circle cx="13" cy="17" r="2.5"/><circle cx="27" cy="17" r="2.5"/><path d="${['M11 24q9 14 18 0z','M13 25q7 8 14 0','M14 27h12','M13 30q7-8 14 0','M13 29l4-3 3 3 3-3 4 3'][i]}" fill="none" stroke="#4a2b3a" stroke-width="2.5"/></svg>`;
+const row=t=>`<div class="r"><button onclick="tog(${t.id})" aria-label="ติ๊กงาน">${t.done?'✅':'⬜'}</button><span class="${t.done?'done':''}">${CATS[t.cat]} ${t.time||''} ${esc(t.name)}</span><button onclick="del('tasks',${t.id})" aria-label="ลบ">✕</button></div>`;
+const list=d=>S.tasks.filter(t=>t.date==d).sort((a,b)=>(a.time||'').localeCompare(b.time||'')).map(row).join('')||'<p>ยังไม่มีงาน เพิ่มได้เลย</p>';
+const form=()=>`<div class="c"><div class="r"><input id="nm" placeholder="งานหรือนัดใหม่"></div><div class="r"><input id="dt" type="date" value="${sel}"><input id="tm" type="time"><select id="ct">${Object.keys(CATS).map(c=>`<option value="${c}">${c}</option>`).join('')}</select><button class="p" onclick="add()">เพิ่ม</button></div></div>`;
+const week7=()=>{const s=new Date();s.setHours(12);s.setDate(s.getDate()-(s.getDay()+6)%7);return [...Array(7)].map((_,i)=>{const d=new Date(s);d.setDate(d.getDate()+i);return iso(d)})};
+function chart(){const days=month?[...Array(7)].map((_,i)=>iso(new Date(Date.now()-(6-i)*4*864e5))):week7(),v=month?days.map(d=>S.tasks.filter(t=>t.done&&t.doneAt&&t.doneAt<=d&&t.doneAt>iso(new Date(new Date(d+'T12:00')-4*864e5))).length):days.map(d=>S.tasks.filter(t=>t.done&&t.doneAt==d).length),mx=Math.max(4,...v),p=v.map((n,i)=>[30+i*45,120-n/mx*100]);return `<div class="c"><div class="r"><h3 style="flex:1">ภาพรวมผลงาน</h3><button onclick="month=!month;draw()">${month?'28 วันล่าสุด':'สัปดาห์นี้'}</button></div><svg viewBox="0 0 330 150" width="100%"><polygon points="30,120 ${p.join(' ')} 300,120" fill="#a588d933"/><polyline points="${p.join(' ')}" fill="none" stroke="#a588d9" stroke-width="3"/>${p.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="#a588d9"/><g font-size="11" text-anchor="middle" fill="currentColor"><text x="${q[0]}" y="${q[1]-10}">${v[i]}</text><text x="${q[0]}" y="142">${month?days[i].slice(8):['จ','อ','พ','พฤ','ศ','ส','อา'][i]}</text></g>`).join('')}</svg></div>`}
+const stat=(bg,i,l,n)=>`<div class="c" style="background:${bg}"><span class="i">${i}</span> ${l}<b>${n}</b></div>`;
+const mini=()=>{const d=new Date(),y=d.getFullYear(),m=d.getMonth();return `<div class="c" style="background:#dfe8f8;color:#23417a"><div class="r"><button onclick="year_=true;draw()">ปี</button><span>${d.toLocaleDateString(LOC(),{month:'long',year:'numeric'})}</span><button onclick="go('ปฏิทิน')">ดูทั้งหมด</button></div><div class="g">${'<i></i>'.repeat(new Date(y,m,1).getDay())}${[...Array(new Date(y,m+1,0).getDate())].map((_,i)=>`<span style="border-radius:9px;padding:3px;${i+1==d.getDate()?'background:#8b8cf0;color:#fff':''}">${i+1}</span>`).join('')}</div></div>`};
+function go(t){tab=t;draw()}
+function care(){const p=S.pet=S.pet||{food:70,joy:70,xp:0,at:Date.now()},h=Math.floor((Date.now()-p.at)/36e5);if(h>0){p.food=Math.max(10,p.food-h*3);p.joy=Math.max(10,p.joy-h*2);p.at+=h*36e5;save()}return p}
+function act(k){const p=care(),cost={feed:5,snack:10,play:0}[k];if(k=='play'&&Date.now()-(p.played||0)<6e5)return alert('น้องขอพักก่อน อีกสักครู่ค่อยเล่นใหม่');if(S.coins<cost)return alert('เหรียญไม่พอ ไปทำงานให้เสร็จก่อนนะ');S.coins-=cost;if(k=='play'){p.played=Date.now();p.joy=Math.min(100,p.joy+20)}else{p.food=Math.min(100,p.food+(k=='feed'?20:30));if(k=='snack')p.joy=Math.min(100,p.joy+10)}p.xp+=5;up()}
+const bar=(l,v)=>`<div class="r">${l}<progress max="100" value="${v}" style="flex:1"></progress>${v}</div>`;
+function petPage(){const p=care();return `<div class="c" style="text-align:center">${pet()}<h3>${esc(S.petName||'โมจิ')} · เติบโตขั้น ${1+Math.floor(p.xp/50)}</h3>${bar('อิ่ม',p.food)}${bar('สุข',p.joy)}<div class="r"><button onclick="act('feed')">🥕 ให้อาหาร 5🪙</button><button onclick="act('snack')">🍰 ขนม 10🪙</button><button onclick="act('play')">🎾 เล่นด้วย</button></div><div class="r">${Object.entries(PETS).map(([k,v])=>`<button class="${(S.kind||'bunny')==k?'p':''}" onclick="pick('${k}')">${v[0]}</button>`).join('')}</div>ชื่อน้อง <input value="${esc(S.petName||'โมจิ')}" onchange="S.petName=this.value;up()"></div>`}
+let ink='#4a2b3a';
+function page(n){const d=new Date(sel+'T12:00');d.setDate(d.getDate()+n);sel=iso(d);draw()}
+function pad(){const c=$('pad'),g=c.getContext('2d'),day=sel,a=(S.diary[day]||{}).art;if(a){const i=new Image();i.onload=()=>g.drawImage(i,0,0);i.src=a}let on=false;const at=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*450/r.height]};
+c.onpointerdown=e=>{on=true;c.setPointerCapture(e.pointerId);g.beginPath();g.moveTo(...at(e))};
+c.onpointermove=e=>{if(!on)return;g.globalCompositeOperation=ink=='erase'?'destination-out':'source-over';g.strokeStyle=ink=='erase'?'#000':ink;g.lineWidth=ink=='erase'?30:5;g.lineCap='round';g.lineTo(...at(e));g.stroke()};
+c.onpointerup=c.onpointercancel=()=>{if(on){on=false;(S.diary[day]=S.diary[day]||{}).art=c.toDataURL();save()}}}
+function pick(k){S.kind=k;up()}
+function pop(x,y){for(let i=0;i<6;i++){const p=document.createElement('i');p.className='pop';p.textContent=['💖','✨','🌸'][i%3];p.style.cssText=`left:${x}px;top:${y}px;--x:${(i-2.5)*18}px`;document.body.append(p);setTimeout(()=>p.remove(),700)}}
+addEventListener('click',e=>{if(e.target.closest('button'))pop(e.clientX,e.clientY)},true);
+function chat(){const m=S.msgs||[];return `<div class="c">${pet()}${m.map(x=>`<p style="text-align:${x[0]?'right':'left'}">${x[0]?'':'🐾 '}${esc(x[1])}</p>`).join('')}<div class="r"><input id="msg" placeholder="คุยกับน้อง" style="flex:1"><button class="p" onclick="send()">ส่ง</button></div></div>`}
+function send(){const t=$('msg').value.trim();if(!t)return;const n=S.tasks.filter(x=>!x.done).length,r=/เหนื่อย|เครียด|ท้อ/.test(t)?'พักสักหน่อยนะ เราอยู่ตรงนี้':/งาน/.test(t)?`ยังมีงานค้าง ${n} งาน ค่อยๆ ทำทีละอย่างนะ`:'ฟังอยู่นะ เล่าต่อได้เลย';S.msgs=[...(S.msgs||[]),[1,t],[0,r]].slice(-20);up()}
+const due=()=>S.tasks.filter(t=>!t.done&&t.date<=today());
+function find(q){q=q.trim().toLowerCase();$('res').innerHTML=q?[...S.tasks,...(S.projects||[])].filter(x=>x.name.toLowerCase().includes(q)).map(x=>`<p>${esc(x.name)} ${x.date||'(โปรเจกต์)'}</p>`).join('')||'<p>ไม่พบ</p>':''}
+function bell(){$('res').innerHTML=due().map(t=>`<p>🔔 ${esc(t.name)} (${t.date})</p>`).join('')||'<p>ไม่มีงานถึงกำหนด</p>'}
+function avatar(f){if(!f)return;const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const m=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,160,160);S.pic=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(i.src);up()};i.src=URL.createObjectURL(f)}
+const head=()=>`<div class="r">${S.pic?`<img src="${S.pic}" width="44" height="44" style="border-radius:50%" alt="โปรไฟล์">`:''}<input placeholder="🔍 ค้นหางาน โปรเจกต์" oninput="find(this.value)" style="flex:1;min-width:0"><button onclick="bell()" aria-label="แจ้งเตือน">🔔 ${due().length}</button><button onclick="go('ตั้งค่า')" aria-label="โปรไฟล์">👤</button></div><div id="res"></div>`;
+function scene(){const n=S.tasks.filter(t=>t.done&&t.doneAt==today()).length;const fl=[...Array(Math.min(30,6+n*4))].map((_,i)=>{const x=(i*67)%345+8,y=228+(i*41)%92;return `<g fill="${['#fff','#ffd86b','#ff8fc0'][i%3]}"><circle cx="${x-4}" cy="${y}" r="3.5"/><circle cx="${x+4}" cy="${y}" r="3.5"/><circle cx="${x}" cy="${y-4}" r="3.5"/><circle cx="${x}" cy="${y+4}" r="3.5"/><circle cx="${x}" cy="${y}" r="2.5" fill="#f5a623"/></g>`}).join('');
+return `<div class="scene"><svg viewBox="0 0 360 330" role="img" aria-label="ทุ่งของโมจิ"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d9b8f2"/><stop offset="1" stop-color="#ffd9d0"/></linearGradient></defs><rect width="360" height="330" fill="url(#sky)"/><g fill="#fff8"><ellipse cx="70" cy="55" rx="48" ry="16"/><ellipse cx="270" cy="85" rx="58" ry="18"/></g><path d="M0 150L70 100l60 40 80-55 90 60 60-30v215H0z" fill="#a9a0dc"/><path d="M0 160q90-40 180 0t180-10v180H0z" fill="#b9dc9a"/><path d="M0 205q110-30 220 10t140-5v120H0z" fill="#f2b7d3"/><path d="M0 260q140-55 360 5v65H0z" fill="#c9a6ea"/><path d="M232 138h62v38h-62z" fill="#fff6e8"/><path d="M224 142l39-34 39 34z" fill="#a5647f"/><path d="M256 156h14v20h-14z" fill="#a5647f"/><circle cx="55" cy="160" r="24" fill="#b58be0"/><path d="M52 175h7v28h-7z" fill="#8d6a7a"/>${fl}<g class="flat" transform="translate(120 170) scale(.8)">${pet().match(/<svg[^>]*>([\s\S]*)<\/svg>/)[1]}</g></svg></div>`}
+function home(){sel=today();return `<h2>Hi, ${esc(S.name||'')}</h2>${scene()}<div class="cards">${[['งาน','☑️',S.tasks.filter(t=>!t.done&&t.date==sel).length+' งานวันนี้'],['สัตว์เลี้ยง','🐰','ดูแลน้อง'],['โฟกัส','⏱️','โฟกัส 25 นาที'],['นิสัย','🌱','นิสัยดีๆ'],['ไดอารี่','📔','บันทึกวันนี้']].map(a=>`<button onclick="go('${a[0]}')">${a[1]}<br>${a[2]}</button>`).join('')}</div><div class="c"><h3>วันนี้ · 🪙 ${S.coins}</h3>${list(sel)}<button class="p" onclick="go('งาน')">＋ เพิ่มงาน</button></div>`}
+function more(){return `<div class="c"><div class="yr">${['สัตว์เลี้ยง','โปรเจกต์','นิสัย','ไดอารี่','โฟกัส','ข้อความ','ตั้งค่า'].map(k=>`<button onclick="go('${k}')">${k}</button>`).join('')}</div></div>`}
+function year(){const y=+sel.slice(0,4);return `<div class="c"><div class="r"><button onclick="year_=false;draw()">ดูเดือน</button><span>${y+543}</span></div><div class="yr">${[...Array(12)].map((_,m)=>`<div><b>${new Date(y,m).toLocaleDateString(LOC(),{month:'short'})}</b><div class="g">${'<i></i>'.repeat(new Date(y,m,1).getDay())}${[...Array(new Date(y,m+1,0).getDate())].map((_,i)=>{const d=iso(new Date(y,m,i+1,12));return `<span onclick="sel='${d}';year_=false;draw()" style="border-radius:8px;${S.tasks.some(t=>t.date==d)?'background:#e3a1f5;color:#fff':''}">${i+1}</span>`}).join('')}</div></div>`).join('')}</div></div>`}
+
+const LOC=()=>LANG=='th'?'th-TH':'en-GB';
+const D='หน้าแรก:Home|ปฏิทิน:Calendar|งาน:Tasks|สถิติ:Stats|เพิ่มเติม:More|สัตว์เลี้ยง:Pet|โปรเจกต์:Projects|นิสัย:Habits|ไดอารี่:Diary|โฟกัส:Focus|ข้อความ:Chat|ตั้งค่า:Settings|งานหรือนัดใหม่:New task or event|งานวันนี้:tasks today|ดูแลน้อง:Care for pet|โฟกัส 25 นาที:Focus 25 min|นิสัยดีๆ:Good habits|บันทึกวันนี้:Write today|วันนี้:Today|เพิ่มงาน:Add task|เพิ่ม:Add|ยังไม่มีงาน เพิ่มได้เลย:No tasks yet|งานทั้งหมดที่ค้าง:All pending tasks|ไม่มีงานค้าง:Nothing pending|เรียน:Study|ส่วนตัว:Personal|นัด:Meeting|ดูสัปดาห์:Week view|ดูเดือน:Month view|ปี:Year|ชื่อโปรเจกต์:Project name|ภาพรวมผลงาน:Productivity|28 วันล่าสุด:Last 28 days|สัปดาห์นี้:This week|เช่น ดื่มน้ำ:e.g. drink water|รวม:Total|วัน:days|เรื่องน่าจำของวันนี้...:Something to remember today...|ยางลบ:Eraser|ล้างภาพ:Clear drawing|ลบสติกเกอร์:Remove stickers|เริ่ม 25 นาที:Start 25 min|หยุด:Stop|ครบเวลาได้ 10 เหรียญ:Finish to earn 10 coins|ของแต่งตัว:Accessories|ธีม:Theme|ใช้อยู่:In use|ซื้อ:Buy|ใช้:Use|สำรองข้อมูล:Back up|กู้คืน:Restore|เปิดแจ้งเตือน:Enable alerts|เติบโตขั้น:Growth stage|อิ่ม:Full|สุข:Happy|ให้อาหาร:Feed|ขนม:Treat|เล่นด้วย:Play|ชื่อน้อง:Pet name|กระต่าย:Rabbit|แมว:Cat|หมา:Dog|นก:Bird|แฮมสเตอร์:Hamster|หมี:Bear|โมจิ:Mochi|คุยกับน้อง:Talk to your pet|ส่ง:Send|ค้นหางาน โปรเจกต์:Search tasks, projects|ไม่พบ:Not found|ไม่มีงานถึงกำหนด:No due tasks|บัญชี:Account|สลับบัญชี / ออกจากระบบ:Switch account / Log out|รูปโปรไฟล์:Profile photo|ชื่อเล่น:Nickname|เลเวล:Level|เหรียญไม่พอ:Not enough coins|พักสักหน่อยนะ เราอยู่ตรงนี้:Take a little break. I am here|ฟังอยู่นะ เล่าต่อได้เลย:I am listening. Tell me more|อา:Su|จ:Mo|อ:Tu|พ:We|พฤ:Th|ศ:Fr|ส:Sa'.split('|').map(x=>x.split(':')).sort((a,b)=>b[0].length-a[0].length);
+function tr(t){if(LANG=='th')return t;for(const [a,b] of D){if(a.length<4){if(t.trim()==a)t=t.replace(a,b);else if(a.length>1)t=t.replace(new RegExp('(^|[^ก-๙])'+a+'(?![ก-๙])','g'),'$1'+b)}else t=t.split(a).join(b)}return t}
+function translate(){if(LANG=='th')return;const mine=[S.name,S.petName,...S.tasks.map(x=>x.name),...S.habits.map(x=>x.name),...(S.projects||[]).map(x=>x.name),...(S.msgs||[]).filter(x=>x[0]).map(x=>x[1])].filter(Boolean);
+for(const el of [$('m'),$('n')]){const w=document.createTreeWalker(el,4);let n;while(n=w.nextNode()){if(n.parentNode.tagName=='TEXTAREA'||mine.some(m=>n.data.includes(m)&&!n.parentNode.closest('button')))continue;n.data=tr(n.data)}el.querySelectorAll('[placeholder]').forEach(i=>i.placeholder=tr(i.placeholder))}}
+const say=window.alert.bind(window);window.alert=m=>say(tr(m));
+function setLang(){LANG=LANG=='th'?'en':'th';put('mochiLang',LANG);ME?draw():login()}
+function login(){const th=LANG=='th';$('n').style.display='none';$('m').innerHTML=`<div class="c" style="text-align:center"><button onclick="setLang()">ไทย / English</button><h2>Mochi Planner 🐾</h2>${USERS.map((u,i)=>`<div class="r"><button class="p" style="flex:1" onclick="enter(${i})">${esc(u.name)}</button></div>`).join('')}<h3>${th?'สร้างบัญชีใหม่':'Create account'}</h3><input id="un" maxlength="20" placeholder="${th?'ชื่อของคุณ':'Your name'}"><br><br><input id="up" type="password" inputmode="numeric" placeholder="${th?'PIN (ไม่ใส่ก็ได้)':'PIN (optional)'}"><br><br><button class="p" onclick="signup()">${th?'เริ่มใช้งาน':'Start'}</button></div>`}
+function open_(id){put('mochiCur',id);location.reload()}
+function signup(){const name=$('un').value.trim();if(!name)return;const old=!USERS.length&&localStorage.getItem('mochi'),id='mochi_'+Date.now();if(old)localStorage.setItem(id,old);USERS.push({id,name,pin:$('up').value});put('mochiUsers',USERS);open_(id)}
+function enter(i){const u=USERS[i];if(u.pin&&prompt('PIN')!==u.pin)return;open_(u.id)}
+function logout(){open_(null)}
+function rename(v){v=v.trim();if(!v)return;S.name=ME.name=v;put('mochiUsers',USERS);up()}
+let R,SC,CAM,G,legs,built,love=0;
+function build(){const k=S.kind||'bunny';built=k+S.wear;if(G)SC.remove(G);G=new THREE.Group();SC.add(G);
+const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8}),col=PETS[k][1];
+const ball=(c,r,x,y,z,sx=1,sy=1,sz=1)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,24,18),M(c));m.position.set(x,y,z);m.scale.set(sx,sy,sz);G.add(m);return m};
+ball(col,.6,0,.65,-.15,1,.9,1.1);ball(col,.62,0,1.4,.2);
+for(const x of [-.23,.23]){ball('#33222c',.09,x,1.47,.77);ball('#ffffff',.03,x+.03,1.51,.85);ball('#ff9fb5',.1,x*1.65,1.29,.68,1,.7,.4)}
+if(k=='bird')ball('#ffa62b',.14,0,1.3,.84,1,.7,1.3);else ball('#8a5560',.06,0,1.32,.82);
+for(const d of [-1,1]){if(k=='bunny')ball(col,.17,d*.25,2.2,.1,1,2.8,.7).rotation.z=-d*.15;else if(k=='cat'){const c=new THREE.Mesh(new THREE.ConeGeometry(.22,.42,16),M(col));c.position.set(d*.37,1.95,.15);c.rotation.z=-d*.4;G.add(c)}else if(k=='dog')ball('#b98562',.22,d*.62,1.4,.2,.7,1.7,.8);else if(k=='bird')ball(col,.3,d*.62,.75,-.1,.35,.8,1);else ball(col,.2,d*.42,1.95,.15)}
+legs=[[-.3,.25],[.3,.25],[-.3,-.5],[.3,-.5]].map(p=>ball(k=='bird'?'#ffa62b':col,.18,p[0],.18,p[1]));
+ball(col,k=='bunny'?.22:.14,0,.75,-.85,1,1,k=='cat'||k=='dog'?2.4:1);
+if(S.wear){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.font='90px serif';g.textAlign='center';g.textBaseline='middle';g.fillText(ITEMS[S.wear][0],64,70);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));sp.position.set(0,2.05,.6);sp.scale.set(.7,.7,1);G.add(sp)}}
+function cuddle(e){love=Date.now()+2000;care().joy=Math.min(100,care().joy+1);save();pop(e.clientX,e.clientY)}
+function init3d(){R=new THREE.WebGLRenderer({alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(320,180);R.domElement.style.cssText='width:100%;max-width:320px;display:block;margin:auto;cursor:pointer';R.domElement.onclick=cuddle;
+SC=new THREE.Scene();CAM=new THREE.PerspectiveCamera(35,320/180,.1,50);CAM.position.set(0,2,7);CAM.lookAt(0,1.1,0);SC.add(new THREE.HemisphereLight(0xffffff,0xd8b4e8,.9));const l=new THREE.DirectionalLight(0xffffff,.5);l.position.set(3,5,4);SC.add(l);
+(function loop(){requestAnimationFrame(loop);if(!R.domElement.isConnected)return;const t=Date.now()/1000,happy=Date.now()<love,walk=!happy&&t%8<5,a=t*.7;
+if(walk){G.position.x=Math.sin(a)*1.7;G.rotation.y=Math.cos(a)>0?1.2:-1.2}else G.rotation.y*=.9;
+G.position.y=happy?Math.abs(Math.sin(t*9))*.35:walk?Math.abs(Math.sin(t*9))*.07:0;G.rotation.z=happy?Math.sin(t*12)*.18:0;
+legs.forEach((m,i)=>m.position.y=.18+(walk?Math.max(0,Math.sin(t*9+(i%3?3.14:0)))*.18:0));R.render(SC,CAM)})()}
+function mount(){const flat=$('m').querySelector('.flat,svg.pet');if(!flat||!window.THREE)return;try{if(!R)init3d()}catch(e){R=null;return}if(built!=(S.kind||'bunny')+S.wear)build();flat.style.display='none';const sc=flat.closest('.scene');if(sc){sc.style.position='relative';const d=document.createElement('div');d.style.cssText='position:absolute;left:0;right:0;bottom:4%';d.append(R.domElement);sc.append(d)}else (flat.closest('svg')).before(R.domElement)}
+const V={
+หน้าแรก:home,เพิ่มเติม:more,
+สัตว์เลี้ยง:petPage,ข้อความ:chat,
+หน้าหลัก(){sel=today();const t=S.tasks;return `<h2>Hi, ${esc(S.name||'')} ☁️</h2><div class="st">${stat('#eadff7','✅','เสร็จวันนี้',t.filter(x=>x.done&&x.doneAt==sel).length)}${stat('#fde0e4','🗓️','ค้างอยู่',t.filter(x=>!x.done).length)}${stat('#e0eedd','🚩','เสร็จทั้งหมด',t.filter(x=>x.done).length)}${stat('#fdeccc','⭐','โฟกัส (นาที)',S.focus||0)}</div><div class="two"><div>${chart()}<div class="c"><h3>กิจกรรมล่าสุด</h3>${(S.log||[]).map(a=>`<div class="r"><span>${esc(a[0])}</span><small>${a[1]}</small></div>`).join('')||'<p>ติ๊กงานเสร็จแล้วจะขึ้นที่นี่</p>'}</div></div><div><div class="c" style="background:#fde3e3;color:#4a2b3a"><h3>งานวันนี้</h3>${list(sel)}<button class="p" onclick="go('งาน')">＋ เพิ่มงาน</button></div>${mini()}<div class="c" style="background:#eadff7;color:#5b3f8c"><h3>เก่งมากเลย!</h3>${pet()}</div></div></div>`},
+งาน(){return `${form()}<div class="c">${list(sel)}</div><div class="c"><h3>งานทั้งหมดที่ค้าง</h3>${S.tasks.filter(t=>!t.done).map(row).join('')||'<p>ไม่มีงานค้าง</p>'}</div>`},
+โปรเจกต์(){return `<div class="c"><div class="r"><input id="pj" placeholder="ชื่อโปรเจกต์"><button class="p" onclick="addP()">เพิ่ม</button></div>${(S.projects||[]).map(p=>`<div class="r"><span>📁 ${esc(p.name)}</span><input type="range" step="10" value="${p.v}" onchange="prog(${p.id},this.value)">${p.v}%<button onclick="del('projects',${p.id})">✕</button></div>`).join('')}</div>`},
+สถิติ(){return chart()},
+ตั้งค่า(){return `<div class="c">ภาษา / Language <button onclick="setLang()">ไทย / English</button><br>บัญชี <button onclick="logout()">สลับบัญชี / ออกจากระบบ</button></div><div class="c">รูปโปรไฟล์ <input type="file" accept="image/*" onchange="avatar(this.files[0])"><br>ชื่อเล่น <input value="${esc(S.name||'')}" onchange="rename(this.value)"></div>`+V.ร้าน()},
+ปฏิทิน(){if(year_)return year();const d=new Date(sel+'T12:00'),y=d.getFullYear(),mo=d.getMonth();let days;
+if(week){const s=new Date(d);s.setDate(s.getDate()-s.getDay());days=[...Array(7)].map((_,i)=>{const x=new Date(s);x.setDate(x.getDate()+i);return x})}
+else days=[...Array(new Date(y,mo,1).getDay()).fill(null),...[...Array(new Date(y,mo+1,0).getDate())].map((_,i)=>new Date(y,mo,i+1,12))];
+return `<div class="c"><div class="r"><button onclick="move(-1)">‹</button><span>${d.toLocaleDateString(LOC(),{month:'long',year:'numeric'})}</span><button onclick="week=!week;draw()">${week?'ดูเดือน':'ดูสัปดาห์'}</button><button onclick="move(1)">›</button></div><div class="g">${[...'อาจอพพศส'].length&&['อา','จ','อ','พ','พฤ','ศ','ส'].map(x=>`<b>${x}</b>`).join('')}${days.map(x=>x?`<button class="${iso(x)==sel?'p':''}" onclick="sel='${iso(x)}';draw()">${x.getDate()}<br>${S.tasks.filter(t=>t.date==iso(x)).slice(0,3).map(t=>CATS[t.cat]).join('')}</button>`:'<i></i>').join('')}</div></div>${form()}<div class="c">${list(sel)}</div>`},
+นิสัย(){return `<div class="c"><div class="r"><input id="hb" placeholder="เช่น ดื่มน้ำ"><button class="p" onclick="addH()">เพิ่ม</button></div>${S.habits.map(h=>`<div class="r"><button onclick="habit(${h.id})">${h.log[today()]?'✅':'⬜'}</button><span>${esc(h.name)} (รวม ${Object.values(h.log).filter(Boolean).length} วัน)</span><button onclick="del('habits',${h.id})">✕</button></div>`).join('')}</div>`},
+ไดอารี่(){const e=S.diary[sel]||{};return `<div class="book"><div class="r"><button onclick="page(-1)">‹</button><span style="text-align:center">📖 ${new Date(sel+'T12:00').toLocaleDateString(LOC(),{dateStyle:'long'})}</span><button onclick="page(1)">›</button></div><div class="r">${[0,1,2,3,4].map(i=>`<button class="${e.mood===i?'p':''}" onclick="dia('mood',${i})">${face(i)}</button>`).join('')}</div><textarea class="lines" rows="6" placeholder="เรื่องน่าจำของวันนี้..." oninput="dia('text',this.value,1)">${esc(e.text||'')}</textarea><canvas id="pad" width="600" height="450"></canvas><div class="r">${['#4a2b3a','#f0619a','#8b6ce0','#3aa7e0','#43b581','#ffb21c'].map(c=>`<button aria-label="สีปากกา" style="background:${c};width:30px;height:30px" onclick="ink='${c}'"></button>`).join('')}<button onclick="ink='erase'">ยางลบ</button><button onclick="if(confirm('ล้างภาพวาดหน้านี้?'))dia('art','')">ล้างภาพ</button></div><div style="font-size:34px">${e.st||''}</div><div class="r">${['🌸','🍓','🧁','🎀','🌈','🐾','💖','🍡'].map(x=>`<button onclick="dia('st','${(e.st||'')+x}')">${x}</button>`).join('')}<button onclick="dia('st','')">ลบสติกเกอร์</button></div></div>`},
+โฟกัส(){return `<div class="c" style="text-align:center">${pet()}<h1 id="clk">${clock()}</h1><button class="p" onclick="focusT()">${timer?'หยุด':'เริ่ม 25 นาที'}</button><p>ครบเวลาได้ 10 เหรียญ</p></div>`},
+ร้าน(){return `<div class="c">${pet()}<h3>ของแต่งตัว</h3>${Object.entries(ITEMS).map(([k,v])=>shop(k,v[0],v[1],S.wear==k)).join('')}<h3>ธีม</h3>${Object.entries(THEMES).map(([k,v])=>shop(k,k,v[4],S.theme==k)).join('')}</div><div class="c"><button onclick="backup()">สำรองข้อมูล</button> <label>กู้คืน <input type="file" accept=".json" onchange="restore(this.files[0])"></label><br><button onclick="Notification?.requestPermission()">เปิดแจ้งเตือน</button></div>`}};
+const shop=(k,label,price,on)=>`<div class="r"><span>${label}</span><button class="${on?'p':''}" onclick="buy('${k}',${price})">${on?'ใช้อยู่':S.own.includes(k)||!price?'ใช้':'ซื้อ '+price+' 🪙'}</button></div>`;
+function draw(){setTimeout(()=>{if($('pad')&&!$('pad').onpointerdown)pad();mount();translate()});const t=THEMES[S.theme];['bg','c','a','t'].forEach((k,i)=>document.documentElement.style.setProperty('--'+k,t[i]));$('m').innerHTML=(tab=='หน้าแรก'?'':head())+V[tab]();$('n').innerHTML=['หน้าแรก','ปฏิทิน','งาน','สถิติ','เพิ่มเติม'].map(k=>`<button class="${k==tab?'on':''}" onclick="go('${k}')">${({หน้าหลัก:'🏠',งาน:'☑️',ปฏิทิน:'🗓️',โปรเจกต์:'📁',สถิติ:'📊',นิสัย:'🌱',ไดอารี่:'📔',โฟกัส:'⏱️',ตั้งค่า:'⚙️',สัตว์เลี้ยง:'🐰',ข้อความ:'💬',หน้าแรก:'🏡',เพิ่มเติม:'✨'})[k]}<br>${k}</button>`).join('')}
+const up=()=>{save();draw()};
+function addP(){const n=$('pj').value.trim();if(n){(S.projects=S.projects||[]).push({id:Date.now(),name:n,v:0});up()}}
+function prog(i,v){S.projects.find(p=>p.id==i).v=+v;up()}
+function add(){const n=$('nm').value.trim();if(!n)return;S.tasks.push({id:Date.now(),name:n,date:$('dt').value||today(),time:$('tm').value,cat:$('ct').value});sel=$('dt').value||sel;up()}
+function tog(i){const t=S.tasks.find(t=>t.id==i);t.done=!t.done;t.doneAt=t.done?today():'';if(t.done)S.log=[['✅ เสร็จ: '+t.name,new Date().toLocaleString(LOC(),{dateStyle:'short',timeStyle:'short'})],...(S.log||[])].slice(0,5);if(t.done&&!t.paid){t.paid=1;S.coins+=10}up()}
+function del(k,i){S[k]=S[k].filter(x=>x.id!=i);up()}
+function addH(){const n=$('hb').value.trim();if(n){S.habits.push({id:Date.now(),name:n,log:{},paid:{}});up()}}
+function habit(i){const h=S.habits.find(h=>h.id==i),d=today();h.log[d]=!h.log[d];h.paid=h.paid||{};if(h.log[d]&&!h.paid[d]){h.paid[d]=1;S.coins+=2}up()}
+function dia(k,v,quiet){(S.diary[sel]=S.diary[sel]||{})[k]=v;save();if(!quiet)draw()}
+function move(n){const d=new Date(sel+'T12:00');if(week)d.setDate(d.getDate()+7*n);else d.setMonth(d.getMonth()+n,1);sel=iso(d);draw()}
+function buy(k,p){if(!S.own.includes(k)){if(S.coins<p)return alert('เหรียญไม่พอ');S.coins-=p;S.own.push(k)}if(THEMES[k])S.theme=k;else S.wear=S.wear==k?'':k;up()}
+const clock=()=>String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+function focusT(){if(timer){clearInterval(timer);timer=null;left=1500}else{end=Date.now()+15e5;timer=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));if($('clk'))$('clk').textContent=clock();if(!left){clearInterval(timer);timer=null;left=1500;S.coins+=10;S.focus=(S.focus||0)+25;up();alert('ครบ 25 นาทีแล้ว เก่งมาก')}},500)}draw()}
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='mochi-backup.json';a.click()}
+async function restore(f){try{const d=JSON.parse(await f.text());if(!Array.isArray(d.tasks))throw 0;Object.assign(S,d);up()}catch(e){alert('ไฟล์สำรองไม่ถูกต้อง')}}
+setInterval(()=>{const n=new Date(),hm=n.toTimeString().slice(0,5);S.tasks.filter(t=>!t.done&&!t.told&&t.date==today()&&t.time==hm).forEach(t=>{t.told=1;save();if(window.Notification&&Notification.permission=='granted')navigator.serviceWorker?.ready.then(r=>r.showNotification('โมจิเตือน',{body:t.name}));else alert('ถึงเวลา: '+t.name)})},15000);
+ME?draw():login();if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js');
+</script><script>
+const T=(a,b)=>LANG=='th'?a:b;
+const tile=(on,ic,l,sub='')=>`<button class="tile" onclick="${on}"><span>${ic}</span><b>${l}</b><small>${sub}</small></button>`;
+// stats
+let per=-1;
+V.สถิติ=()=>{const now=new Date(),done=S.tasks.filter(t=>t.done&&t.doneAt);let keys,vals,labs;
+const mk=i=>iso(new Date(now.getFullYear(),now.getMonth()-i,1,12)).slice(0,7),cnt=m=>done.filter(t=>t.doneAt.startsWith(m)).length;
+if(per<0){keys=week7();vals=keys.map(d=>done.filter(t=>t.doneAt==d).length);labs=T(['จ','อ','พ','พฤ','ศ','ส','อา'],['Mo','Tu','We','Th','Fr','Sa','Su'])}
+else{const m=mk(per);vals=[0,1,2,3,4].map(w=>done.filter(t=>t.doneAt.startsWith(m)&&Math.floor((+t.doneAt.slice(8)-1)/7)==w).length);labs=[1,2,3,4,5].map(w=>T('สป.','W')+w)}
+const max=Math.max(1,...vals),total=vals.reduce((a,b)=>a+b,0),name=i=>i<0?T('สัปดาห์นี้','This week'):i==0?T('เดือนนี้','This month'):i==1?T('เดือนที่แล้ว','Last month'):new Date(mk(i)+'-15').toLocaleDateString(LOC(),{month:'short'});
+return `<div class="chips">${[-1,0,1,2,3,4,5].map(i=>`<button class="${per==i?'p':''}" onclick="per=${i};draw()">● ${name(i)}</button>`).join('')}</div><div class="c"><h3>${name(per)}: ${total} ${T('งาน','tasks')}</h3><div class="bars">${vals.map((v,i)=>`<div><small>${v}</small><i style="height:${v/max*110+4}px"></i><small>${labs[i]}</small></div>`).join('')}</div></div><div class="c"><h3>${T('เทียบรายเดือน','Month by month')}</h3>${[0,1,2,3,4,5].map(i=>`<div class="r">• ${new Date(mk(i)+'-15').toLocaleDateString(LOC(),{month:'long',year:'numeric'})}<span></span><b>${cnt(mk(i))}</b></div>`).join('')}</div>`};
+// health
+const hd=()=>{S.health=S.health||{};return S.health[today()]=S.health[today()]||{food:{}}};
+function hs(k,v){hd()[k]=v===''?'':Math.max(0,+v);up()}
+function meal(k){const f=hd().food;f[k]=!f[k];up()}
+delete V.นิสัย;
+V.สุขภาพ=()=>{const h=hd(),card=(ic,t,body,tip)=>`<div class="c"><h3>${ic} ${t}</h3>${body}<small>💡 ${tip}</small></div>`,num=(k,u,step=1)=>`<div class="r"><input type="number" min="0" step="${step}" style="width:100px" value="${h[k]??''}" onchange="hs('${k}',this.value)">${u}</div>`;
+const st=[T('พักต่อได้ตามสบาย','Keep it up'),T('ยืดเส้นสักนิด','Stretch a little'),T('หายใจเข้า 4 ออก 6 สัก 5 รอบ','Breathe in 4, out 6, five times'),T('พักจากจอ เดินเล่น หรือคุยกับคนที่ไว้ใจ','Step away or talk to someone you trust'),T('ลองคุยกับผู้เชี่ยวชาญ สายด่วนสุขภาพจิต 1323 (ไทย)','Please talk to a professional. Thai mental health line: 1323')];
+return card('💧',T('ดื่มน้ำ','Water'),num('water',T('แก้ว','glasses')),T('ผู้ใหญ่ทั่วไปราว 6–8 แก้ว/วัน','Most adults: about 6–8 glasses a day'))+
+card('🏃',T('ออกกำลังกาย','Exercise'),num('ex',T('นาที','minutes'),5),T('ราว 30 นาที สัปดาห์ละ 5 วัน (รวม 150 นาที)','About 30 min, 5 days a week'))+
+card('🌙',T('การนอน','Sleep'),num('sleep',T('ชั่วโมง','hours'),.5),T('ผู้ใหญ่ 7–9 ชม. วัยรุ่น 8–10 ชม.','Adults 7–9 h, teens 8–10 h'))+
+card('🥗',T('การกิน','Meals'),`<div class="chips">${[T('เช้า','Breakfast'),T('กลางวัน','Lunch'),T('เย็น','Dinner'),T('ผักผลไม้','Veg & fruit')].map((n,i)=>`<button class="${h.food[i]?'p':''}" onclick="meal(${i})">${h.food[i]?'✓ ':''}${n}</button>`).join('')}</div>`,T('จานสุขภาพ 2:1:1 ผัก 2 ข้าว 1 โปรตีน 1 ลดหวาน มัน เค็ม','Plate: 2 veg, 1 grain, 1 protein'))+
+card('🧠',T('ความเครียด','Stress'),`<div class="chips">${[1,2,3,4,5].map(i=>`<button class="${h.stress==i?'p':''}" onclick="hs('stress',${i})">${i}</button>`).join('')}</div>`,h.stress?st[h.stress-1]:T('1 สบาย – 5 เครียดมาก','1 calm – 5 very stressed'))+
+`<div class="c"><h3>✅ ${T('เช็กลิสต์ของฉัน','My checklist')}</h3><div class="r"><input id="hb" placeholder="${T('เพิ่มเอง เช่น กินวิตามิน','Add your own')}"><button class="p" onclick="addH()">＋</button></div>${S.habits.map(x=>`<div class="r"><button onclick="habit(${x.id})">${x.log[today()]?'✅':'⬜'}</button><span>${esc(x.name)}</span><button onclick="del('habits',${x.id})">✕</button></div>`).join('')}</div><small>${T('คำแนะนำทั่วไป ไม่ใช่คำแนะนำทางการแพทย์','General tips, not medical advice')}</small>`};
+// more
+V.เพิ่มเติม=()=>`<div class="c" style="text-align:center">${pet()}<b>Hi, ${esc(S.name||'')}</b></div><div class="tiles">${[['สัตว์เลี้ยง','🐾',T('ดูแลน้อง','Pet care'),T('กิน เล่น นอน','Feed & play')],['สุขภาพ','💗',T('สุขภาพ','Health'),T('เช็กลิสต์วันนี้','Daily checklist')],['ไดอารี่','📔',T('ไดอารี่','Diary'),T('เขียนและวาด','Write & draw')],['โฟกัส','⏱️',T('โฟกัส','Focus'),'25 min'],['โปรเจกต์','📁',T('โปรเจกต์','Projects'),(S.projects||[]).length],['ข้อความ','💬',T('คุยกับน้อง','Chat'),''],['ร้าน','🛍️',T('ร้านค้า','Shop'),'🪙 '+S.coins],['ตั้งค่า','⚙️',T('ตั้งค่า','Settings'),T('ธีม ภาษา บัญชี','Theme, language')]].map(a=>tile(`go('${a[0]}')`,a[1],a[2],a[3])).join('')}</div>`;
+// pet care
+care=()=>{const p=S.pet=Object.assign({food:70,joy:70,energy:70,clean:70,xp:0,at:Date.now()},S.pet),h=Math.floor((Date.now()-p.at)/36e5);if(h>0){for(const [k,n] of [['food',3],['joy',2],['energy',2],['clean',1]])p[k]=Math.max(10,p[k]-h*n);p.at+=h*36e5;save()}return p};
+act=k=>{const p=care(),A={free:[0,{food:10}],feed:[5,{food:25}],snack:[10,{food:15,joy:15}],play:[0,{joy:20,energy:-10}],bath:[0,{clean:40}],sleep:[0,{energy:40}]}[k];if(S.coins<A[0])return alert(T('เหรียญไม่พอ','Not enough coins'));S.coins-=A[0];for(const i in A[1])p[i]=Math.max(10,Math.min(100,p[i]+A[1][i]));if(A[0])p.xp+=5;love=Date.now()+1500;up()};
+let quick=false;
+const careBtns=()=>`<div class="tiles t3">${[['free','🥣',T('อาหารฟรี','Free food')],['feed','🍖',T('อาหาร 5🪙','Meal 5🪙')],['snack','🍰',T('ขนม 10🪙','Treat 10🪙')],['play','🎾',T('เล่น','Play')],['bath','🛁',T('อาบน้ำ','Bath')],['sleep','😴',T('นอน','Sleep')]].map(a=>tile(`act('${a[0]}')`,a[1],a[2])).join('')}${tile("go('แต่งตัว')",'👗',T('แต่งตัว','Dress up'))}</div>`;
+const meters=()=>{const p=care();return bar('🍖',p.food)+bar('🎾',p.joy)+bar('😴',p.energy)+bar('🛁',p.clean)};
+cuddle=e=>{love=Date.now()+2000;pop(e.clientX,e.clientY);quick=true;draw()};
+const oldPet=petPage;V.สัตว์เลี้ยง=()=>`<div class="c">${pet()}${meters()}</div>${careBtns()}<div class="c"><div class="chips">${Object.entries(PETS).map(([k,v])=>`<button class="${(S.kind||'bunny')==k?'p':''}" onclick="pick('${k}')">${v[0]}</button>`).join('')}</div>${T('ชื่อน้อง','Pet name')} <input value="${esc(S.petName||'โมจิ')}" onchange="S.petName=this.value;up()"></div>`;
+// shop, themes, outfits
+Object.assign(ITEMS,{glasses:['👓',30],cap:['🧢',25],ribbon:['🎗️',20],star:['⭐',40]});
+Object.assign(THEMES,{'ฟ้าพาสเทล':['#eef7ff','#fffc','#4f97d1','#2f4b66',0],'พีช':['#fff3ea','#fffc','#e0805c','#5c3d33',40],'มัทฉะ':['#f3f8e8','#fffc','#739a45','#3b4a2a',45]});
+const BG={'ทุ่งดอกไม้':[0],'ทะเล':[30,'#8fd3f4','#e8f9ff','#7ec4cf','#5ab9d6','#f6e2b3','#eacb8b'],'หิมะ':[40,'#b8cbe8','#eef4ff','#c5d3ea','#e8f0fa','#fff','#dce8f7'],'ซากุระ':[40,'#ffd1e3','#fff0f5','#d9a7c7','#c5e1a5','#ffc1d9','#f8a5c2'],'กลางคืน':[60,'#1f1b4d','#5b4b8a','#3d3670','#2f5d50','#4b3f72','#372f5c']};
+const base=scene;scene=()=>{let h=base();const c=BG[S.bg];if(c&&c[0])['#d9b8f2','#ffd9d0','#a9a0dc','#b9dc9a','#f2b7d3','#c9a6ea'].forEach((o,i)=>h=h.split(o).join(c[i+1]));return h};
+function bg(k){const id='bg:'+k,p=BG[k][0];if(p&&!S.own.includes(id)){if(S.coins<p)return alert(T('เหรียญไม่พอ','Not enough coins'));S.coins-=p;S.own.push(id)}S.bg=k;up()}
+const outfits=()=>`<div class="tiles t3">${Object.entries(ITEMS).map(([k,v])=>tile(`buy('${k}',${v[1]})`,v[0],S.wear==k?'✓':S.own.includes(k)?T('ใส่','Wear'):v[1]+' 🪙')).join('')}</div>`;
+V.แต่งตัว=()=>`<div class="c">${pet()}</div>${outfits()}`;
+V.ร้าน=()=>`<h2>🛍️ ${T('ร้านค้า','Shop')} · 🪙 ${S.coins}</h2><h3>${T('ฉากหลังของน้อง','Backgrounds')}</h3><div class="tiles t3">${Object.entries(BG).map(([k,v])=>tile(`bg('${k}')`,'🏞️',k,(S.bg||'ทุ่งดอกไม้')==k?'✓':!v[0]||S.own.includes('bg:'+k)?T('ใช้','Use'):v[0]+' 🪙')).join('')}</div><h3>${T('ชุดแต่งตัว','Outfits')}</h3>${outfits()}`;
+V.ตั้งค่า=()=>`<div class="c">${T('ชื่อเล่น','Name')} <input value="${esc(S.name||'')}" onchange="rename(this.value)"><div class="r"><button onclick="setLang()">ไทย / English</button><button onclick="logout()">${T('สลับบัญชี','Switch account')}</button></div>${T('รูปโปรไฟล์','Photo')} <input type="file" accept="image/*" onchange="avatar(this.files[0])"></div><div class="c"><h3>${T('ธีมแอพ','App theme')}</h3>${Object.entries(THEMES).map(([k,v])=>shop(k,k,v[4],S.theme==k)).join('')}</div><div class="c"><button onclick="backup()">${T('สำรองข้อมูล','Back up')}</button> <label>${T('กู้คืน','Restore')} <input type="file" accept=".json" onchange="restore(this.files[0])"></label><br><button onclick="Notification?.requestPermission()">${T('เปิดแจ้งเตือน','Enable alerts')}</button></div>`;
+V.หน้าแรก=()=>{sel=today();return `<div class="r"><h2 style="flex:1">Hi, ${esc(S.name||'')}</h2><button class="p" onclick="go('ร้าน')">🛍️ 🪙${S.coins}</button></div>${scene()}<button onclick="quick=!quick;draw()">🐾 ${T('ดูแลน้อง (หรือแตะที่ตัวน้อง)','Care (or tap your pet)')}</button>${quick?`<div class="c">${meters()}</div>${careBtns()}`:''}<div class="c"><h3>${T('งานวันนี้','Today')}</h3>${list(sel)}<button class="p" onclick="go('งาน')">＋</button></div>`};
+// chat (rule based)
+send=()=>{const t=$('msg').value.trim();if(!t)return;const q=t.toLowerCase(),p=care(),h=hd(),open=S.tasks.filter(x=>!x.done);
+const R=[[/อยากตาย|ไม่อยากอยู่|ฆ่าตัว|ทำร้ายตัว|suicid|kill myself|want to die|hurt myself/,T('เราเป็นห่วงคุณมากนะ ตอนนี้ปลอดภัยไหม โทรสายด่วนสุขภาพจิต 1323 หรือ 1669 ถ้าฉุกเฉิน และบอกคนใกล้ตัวให้มาอยู่ด้วยนะ','I am really worried about you. Are you safe? In Thailand call 1323, or 1669 in an emergency, and ask someone to be with you.')],
+[/เหนื่อย|เครียด|ท้อ|เศร้า|tired|stress|sad/,T('เหนื่อยมากเลยใช่ไหม อยากเล่าไหมว่าเกิดอะไรขึ้น เราฟังอยู่','That sounds hard. Want to tell me what happened?')],
+[/งาน|task|todo/,open.length?T('ค้างอยู่ ','Pending ')+open.length+': '+open.slice(0,3).map(x=>x.name).join(', '):T('ไม่มีงานค้างเลย เก่งมาก','Nothing pending. Great!')],
+[/น้ำ|water/,T('วันนี้บันทึกไว้ ','Logged today: ')+(h.water||0)+T(' แก้ว',' glasses')],
+[/นอน|sleep/,T('คืนนี้ลองเข้านอนเร็วขึ้นนิดนะ','Try an earlier night tonight')],
+[/หิว|กิน|hungry|food/,p.food<50?T('เราหิวแล้ว ขอข้าวหน่อยนะ','I am hungry!'):T('เราอิ่มอยู่ แล้วคุณกินข้าวหรือยัง','I am full. Have you eaten?')],
+[/สวัสดี|หวัดดี|hi\b|hello/,T('สวัสดี ','Hi ')+S.name+T(' วันนี้เป็นยังไงบ้าง',', how is your day?')],
+[/ขอบคุณ|รัก|thank|love/,T('เราก็รักคุณน้า 💖','Love you too 💖')]];
+const a=(R.find(r=>r[0].test(q))||[0,T('อื้ม เล่าต่อสิ หรือถามเรื่องงาน น้ำ การนอน ได้นะ','Tell me more, or ask about tasks, water or sleep')])[1];S.msgs=[...(S.msgs||[]),[1,t],[0,a]].slice(-30);up()};
+ME&&draw();
+</script>
+<style>.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.t3{grid-template-columns:repeat(3,1fr)}.tile{border-radius:22px;padding:12px 6px;background-color:var(--c);display:flex;flex-direction:column;align-items:center}.tile span{font-size:30px}
+.bars{display:flex;gap:8px;align-items:flex-end;justify-content:space-around;text-align:center}.bars div{display:flex;flex-direction:column;align-items:center}.bars i{width:24px;border-radius:12px;background:var(--a)}</style>
+<script>
+V.สถิติ=()=>{const now=new Date(),done=S.tasks.filter(t=>t.done&&t.doneAt),ym=i=>iso(new Date(now.getFullYear(),now.getMonth()-i,1,12)).slice(0,7),mn=(i,m='long')=>new Date(ym(i)+'-15').toLocaleDateString(LOC(),{month:m,year:'numeric'});
+const vals=per<0?week7().map(d=>done.filter(t=>t.doneAt==d).length):[0,1,2,3,4].map(w=>done.filter(t=>t.doneAt.startsWith(ym(per))&&Math.floor((+t.doneAt.slice(8)-1)/7)==w).length);
+const labs=per<0?T(['จ','อ','พ','พฤ','ศ','ส','อา'],['Mo','Tu','We','Th','Fr','Sa','Su']):[1,2,3,4,5].map(i=>T('สป.','W')+i),max=Math.max(4,...vals),p=vals.map((n,i)=>[25+i*280/(vals.length-1),120-n/max*100]);
+const name=per<0?T('สัปดาห์นี้','This week'):per==0?T('เดือนนี้','This month'):per==1?T('เดือนที่แล้ว','Last month'):mn(per,'short');
+return `<div class="c"><div class="r"><h3 style="flex:1">${T('ภาพรวมผลงาน','Productivity')}</h3><button aria-label="ก่อนหน้า" onclick="per=Math.min(5,per+1);draw()">‹</button><small>${name}</small><button aria-label="ถัดไป" onclick="per=Math.max(-1,per-1);draw()">›</button></div><svg viewBox="0 0 330 150" width="100%"><polygon points="25,120 ${p.join(' ')} 305,120" fill="#a588d933"/><polyline points="${p.join(' ')}" fill="none" stroke="#a588d9" stroke-width="3"/>${p.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="#a588d9"/><g font-size="11" text-anchor="middle" fill="currentColor"><text x="${q[0]}" y="${q[1]-10}">${vals[i]}</text><text x="${q[0]}" y="142">${labs[i]}</text></g>`).join('')}</svg></div><div class="c"><h3>${T('เทียบรายเดือน','Month by month')}</h3>${[0,1,2,3,4,5].map(i=>`<div class="r">• ${mn(i)}<span></span><b>${done.filter(t=>t.doneAt.startsWith(ym(i))).length}</b></div>`).join('')}</div>`};
+// free background
+const CANDY='ลูกกวาด';BG[CANDY]=[0,'#bfe9ff','#fff6c9','#b7c9f5','#bdeedb','#ffd1dc','#d9c8ff'];
+const s7=scene;scene=()=>{let h=s7();if(S.bg==CANDY)['#d9b8f2','#ffd9d0','#a9a0dc','#b9dc9a','#f2b7d3','#c9a6ea'].forEach((o,i)=>h=h.split(o).join(BG[CANDY][i+1]));return h};
+V.หน้าแรก=()=>{sel=today();return `<div class="r"><h2 style="flex:1">Hi, ${esc(S.name||'')}</h2><button class="p" onclick="go('ร้าน')">🛍️ 🪙${S.coins}</button></div>${scene()}<div class="cards">${[['งาน','☑️',T('งาน','Tasks')],['สัตว์เลี้ยง','🐾',T('ดูแลน้อง','Pet care')],['โฟกัส','⏱️',T('โฟกัส','Focus')],['สุขภาพ','💗',T('สุขภาพ','Health')],['ไดอารี่','📔',T('ไดอารี่','Diary')]].map(a=>`<button onclick="go('${a[0]}')">${a[1]}<br>${a[2]}</button>`).join('')}</div><div class="c"><h3>${T('งานวันนี้','Today')}</h3>${list(sel)}<button class="p" onclick="go('งาน')">＋</button></div>`};
+// activities
+let A=null,P,W,M,down=null;
+const say2=(h)=>{if(M)M.innerHTML=h};
+const b=(f,t)=>`<button onclick="${f}">${t}</button>`;
+function menu(k){say2(k=='food'?b("act('free')",'🥣 '+T('ฟรี','Free'))+b("act('feed')",'🍖 5')+b("act('snack')",'🧁 10'):k?b("menu('food')",'🍖 '+T('ให้อาหาร','Feed'))+b("act('play')",'🎾 '+T('เล่นด้วย','Play'))+b("act('bath')",'🛁 '+T('อาบน้ำ','Bath')):'')}
+cuddle=()=>{if(A){if(A.k=='sleep')finish();return}love=Date.now()+800;menu(M.innerHTML?'':'main')};
+const mesh=(geo,c,x,y,z,op)=>{const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:c,transparent:!!op,opacity:op||1}));m.position.set(x,y,z);P.add(m);return m},orb=(c,r,x,y,z,op)=>mesh(new THREE.SphereGeometry(r,16,12),c,x,y,z,op),cyl=(c,a,d,h,x,y,z)=>mesh(new THREE.CylinderGeometry(a,d,h,24),c,x,y,z);
+function eyes(open){G.children.forEach(m=>{const c=m.material&&m.material.color;if(c&&(c.getHexString()=='33222c'||m.geometry.parameters&&m.geometry.parameters.radius==.03))m.scale.y=open?1:.15})}
+function finish(){const k=A.k,p=care(),add={free:{food:10},feed:{food:25},snack:{food:15,joy:15},play:{joy:20,energy:-10},bath:{clean:40},sleep:{energy:40}}[k];for(const i in add)p[i]=Math.max(10,Math.min(100,p[i]+add[i]));if(k=='feed'||k=='snack'||k=='bath')p.xp+=5;A=null;SC.remove(P);P=null;eyes(true);G.rotation.set(0,0,0);R.domElement.style.touchAction='';say2('');up()}
+act=k=>{const cost={feed:5,snack:10}[k]||0;if(A)return;if(S.coins<cost)return alert(T('เหรียญไม่พอ','Not enough coins'));if(!R||!W||!W.isConnected)return alert(T('กำลังโหลดน้อง ลองใหม่อีกครั้ง (ต้องต่อเน็ต)','Pet is still loading. Please try again (needs internet).'));S.coins-=cost;save();
+P=new THREE.Group();SC.add(P);A={k,t:Date.now(),rub:0,kick:0};G.position.set(0,0,0);G.rotation.set(0,0,0);say2('');
+if(k=='free'||k=='feed'||k=='snack'){cyl('#f08bb4',.55,.4,.25,0,.13,1.25);A.food=new THREE.Group();P.add(A.food);const keep=P;P=A.food;if(k=='free')for(let i=0;i<9;i++)orb('#a8703d',.11,(i%3-1)*.2,.3+(i%2)*.05,1.15+Math.floor(i/3)*.12);else if(k=='feed'){orb('#c9662f',.25,-.08,.4,1.25);cyl('#fff4e0',.06,.06,.45,.22,.45,1.25).rotation.z=1.3;orb('#fff4e0',.09,.45,.5,1.25)}else{cyl('#d9a15c',.25,.18,.25,0,.35,1.25);orb('#ff9fc6',.27,0,.55,1.25);orb('#e0314b',.09,0,.85,1.25)}P=keep}
+if(k=='bath'){cyl('#9fd8f5',1.15,.9,.7,0,.35,.1);A.soap=mesh(new THREE.BoxGeometry(.5,.25,.3),'#ff8fc0',1.2,1.1,1.1);A.foam=[];R.domElement.style.touchAction='none';say2('<b>🧼 '+T('ลากสบู่ถูตัวน้อง','Drag the soap to scrub')+' <span>0%</span></b>')}
+if(k=='play'){A.ball=orb('#ff5c7a',.32,1.6,.32,.8);say2('<b>🎾 '+T('แตะเพื่อเตะบอล','Tap to kick the ball')+'</b>')}
+if(k=='sleep'){cyl('#d9c2f5',1.2,1.3,.15,0,.05,0);A.z=[0,1,2].map(i=>orb('#ffffff',.08+i*.04,.7+i*.3,2+i*.3,.3));eyes(false);say2('<b>💤 '+T('แตะน้องเพื่อปลุก','Tap to wake')+'</b>')}
+W.scrollIntoView({block:'nearest',behavior:'smooth'})};
+function scrub(e){const r=R.domElement.getBoundingClientRect(),x=((e.clientX-r.left)/r.width-.5)*5.6,y=1.1-((e.clientY-r.top)/r.height-.5)*3.2;A.soap.position.set(x,y,1.1);
+if(down&&Math.abs(x)<1&&y>.3&&y<2.4){A.rub+=Math.hypot(x-down[0],y-down[1]);if(A.foam.length<A.rub*2&&A.foam.length<45){const k=P;A.foam.push(orb('#ffffff',.08+Math.random()*.1,x+Math.random()*.4-.2,y+Math.random()*.4-.2,.85,.85))}const s=M.querySelector('span');if(s)s.textContent=Math.min(100,Math.round(A.rub*7))+'%';if(A.rub>=14.3)return finish()}down=[x,y]}
+function init3d(){R=new THREE.WebGLRenderer({alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(320,180);const c=R.domElement;c.style.cssText='width:100%;display:block;cursor:pointer';
+W=document.createElement('div');W.style.cssText='position:relative;max-width:320px;margin:auto';M=document.createElement('div');M.className='qm';W.append(c,M);
+c.onpointerdown=e=>{if(A&&A.k=='bath'){c.setPointerCapture(e.pointerId);down=[9,9];down=null;const r=c.getBoundingClientRect();down=[((e.clientX-r.left)/r.width-.5)*5.6,1.1-((e.clientY-r.top)/r.height-.5)*3.2]}};
+c.onpointermove=e=>{if(A&&A.k=='bath'&&down)scrub(e)};c.onpointerup=c.onpointercancel=()=>down=null;
+c.onclick=e=>{if(A&&A.k=='play'){A.kick=Date.now();pop(e.clientX,e.clientY)}else if(!A||A.k=='sleep')cuddle()};
+SC=new THREE.Scene();CAM=new THREE.PerspectiveCamera(35,320/180,.1,50);CAM.position.set(0,2,7);CAM.lookAt(0,1.1,0);SC.add(new THREE.HemisphereLight(0xffffff,0xd8b4e8,.9));const l=new THREE.DirectionalLight(0xffffff,.5);l.position.set(3,5,4);SC.add(l);
+(function loop(){requestAnimationFrame(loop);if(!c.isConnected)return;const now=Date.now(),t=now/1000,happy=now<love,open=M.innerHTML&&!A;let walk=!A&&!happy&&!open&&t%8<5,hop=0,lift=0;
+if(walk){G.position.x=Math.sin(t*.7)*1.7;G.rotation.y=Math.cos(t*.7)>0?1.2:-1.2}else if(!A){G.rotation.y*=.85;hop=happy?Math.abs(Math.sin(t*9))*.3:0}
+if(A){const s=(now-A.t)/1000;
+if(A.food){G.rotation.x=.25+Math.abs(Math.sin(t*8))*.2;A.food.scale.setScalar(Math.max(.05,1-s/4));if(s>4)finish()}
+else if(A.k=='play'){const bx=A.kick&&now-A.kick<900?Math.sin((now-A.kick)/900*Math.PI)*.9:0;A.ball.position.set(Math.sin(t*2)*1.8,.32+Math.abs(Math.sin(t*5))*.6+bx,.8);A.ball.rotation.z=-t*4;G.position.x+=(Math.sin(t*2-.7)*1.5-G.position.x)*.1;G.rotation.y=Math.cos(t*2)*1;walk=true;if(s>9)finish()}
+else if(A.k=='bath'){G.rotation.z=Math.sin(t*4)*.05;lift=.15}
+else if(A.k=='sleep'){G.rotation.z=1.2;G.position.x=.7;lift=.35+Math.sin(t*2)*.03;A.z.forEach((z,i)=>z.position.y=2+i*.3+Math.sin(t*2+i)*.15);if(s>10)finish()}}
+if(G){G.position.y=lift+hop+(walk?Math.abs(Math.sin(t*9))*.08:0);legs.forEach((m,i)=>m.position.y=.18+(walk?Math.max(0,Math.sin(t*9+(i%3?3.14:0)))*.18:0))}
+const v=new THREE.Vector3(G.position.x,1.2,0).project(CAM);M.style.left=Math.max(30,Math.min(70,(v.x+1)*50))+'%';R.render(SC,CAM)})()}
+function mount(){const flat=$('m').querySelector('.flat,svg.pet');if(!flat||!window.THREE)return;try{if(!R)init3d()}catch(e){R=null;return}if(built!=(S.kind||'bunny')+S.wear){build();if(A&&A.k=='sleep')eyes(false)}flat.style.display='none';const sc=flat.closest('.scene');if(sc){sc.style.position='relative';const d=document.createElement('div');d.style.cssText='position:absolute;left:0;right:0;bottom:4%';d.append(W);sc.append(d)}else flat.closest('svg').before(W)}
+ME&&draw();
+</script>
+<style>.qm{position:absolute;top:-8px;transform:translateX(-50%);display:flex;gap:4px;white-space:nowrap;font-size:13px}.qm button{font-size:13px;background-color:#fff;color:#5b4a6b}.qm b{background:#fffd;color:#5b4a6b;border-radius:99px;padding:4px 10px}</style>
+<script>
+// free food limit
+const freeLeft=()=>S.freeDay&&S.freeDay.d==today()?5-S.freeDay.n:5;
+const a8=act;act=k=>{if(k!='free')return a8(k);if(A)return;if(freeLeft()<=0)return alert(T('อาหารฟรีวันนี้ครบ 5 ครั้งแล้ว ทำงานให้เสร็จเพื่อเก็บเหรียญมาแลกอาหารนะ','Free food is used up for today (5). Finish tasks to earn coins.'));a8(k);if(A){S.freeDay={d:today(),n:6-freeLeft()};save()}};
+const m8=menu;menu=k=>{m8(k);if(k=='food')M.innerHTML=M.innerHTML.replace(T('ฟรี','Free'),T('ฟรี','Free')+' '+freeLeft()+'/5')};
+const p8=V.สัตว์เลี้ยง;V.สัตว์เลี้ยง=()=>p8().replace(T('อาหารฟรี','Free food'),T('อาหารฟรี','Free food')+' '+freeLeft()+'/5');
+// houses & furniture
+const wall=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${c}"/>`,dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,shape=(d,c)=>`<path d="${d}" fill="${c}"/>`;
+const HOUSE={cottage:['บ้านชนบท','Cottage',0,wall(220,135,84,50,'#fff6e8')+wall(281,105,10,25,'#b9786a')+shape('M208 142L262 98l54 44z','#d9708c')+wall(254,157,18,28,'#a5647f')+wall(229,148,17,17,'#9fd8f5')+wall(280,148,17,17,'#9fd8f5')],
+mushroom:['บ้านเห็ด','Mushroom house',60,wall(236,138,54,47,'#fff1d6')+shape('M212 145q4-62 51-62t51 62z','#ef6f7e')+dot(240,120,9,'#fff')+dot(276,108,7,'#fff')+dot(292,132,6,'#fff')+wall(254,157,18,28,'#a5724f')],
+castle:['ปราสาทลูกกวาด','Candy castle',120,wall(230,130,66,55,'#ffe3f1')+wall(214,110,24,75,'#ffd0e8')+wall(288,110,24,75,'#ffd0e8')+shape('M210 112l16-36 16 36zM284 112l16-36 16 36zM240 132l23-34 23 34z','#a98be0')+shape('M252 185v-20q11-18 22 0v20z','#8d6ab5')],
+cafe:['คาเฟ่น้อง','Pet café',90,wall(215,128,96,57,'#f8e3c4')+wall(212,112,102,18,'#8ec9b4')+shape('M212 130q8 14 17 0q8 14 17 0q8 14 17 0q8 14 17 0q8 14 17 0q8 14 17 0z','#fff')+wall(224,150,36,24,'#9fd8f5')+wall(276,150,20,35,'#9a6b55')]};
+const FUR={chair:['เก้าอี้','Chair',25,wall(20,240,36,30,'#f29cbb')+wall(18,264,42,12,'#e0709a')+wall(20,274,6,20,'#8d6a7a')+wall(52,274,6,20,'#8d6a7a')],
+tree:['คอนโดแมว','Cat tree',60,wall(330,215,9,80,'#c9a184')+wall(305,205,48,12,'#a98be0')+wall(300,250,40,11,'#a98be0')+wall(302,290,55,12,'#8d6ab5')+dot(318,237,7,'#ffd86b')],
+frame:['กรอบรูป','Photo frame',20,wall(90,105,46,38,'#c58a5a')+wall(95,110,36,28,'#fff6e8')+dot(113,124,9,'#ffb4c8')+dot(105,115,4,'#ffb4c8')+dot(121,115,4,'#ffb4c8')],
+lamp:['โคมไฟ','Lamp',30,wall(72,225,5,65,'#8d6a7a')+shape('M58 232l8-28h17l8 28z','#ffe08a')+wall(62,288,26,6,'#8d6a7a')],
+bed:['เตียงน้อง','Pet bed',45,`<ellipse cx="270" cy="307" rx="38" ry="15" fill="#8fb8f0"/><ellipse cx="270" cy="302" rx="28" ry="9" fill="#fff"/>`],
+plant:['กระถางต้นไม้','Plant',15,shape('M108 290h24l-4 24h-16z','#d9845f')+dot(112,281,10,'#6fb57a')+dot(128,279,11,'#86c98a')+dot(120,268,10,'#6fb57a')]};
+const DECO={'ทะเล':dot(45,45,20,'#ffd86b'),'หิมะ':[...Array(30)].map((_,i)=>dot((i*97)%355,(i*53)%190,2.5,'#fff')).join(''),'ซากุระ':[...Array(24)].map((_,i)=>dot((i*83)%355,(i*47)%200,4,'#ff9fc0')).join(''),'กลางคืน':dot(48,45,18,'#fff2b0')+[...Array(25)].map((_,i)=>dot((i*101)%355,(i*37)%110,1.6,'#fff')).join(''),'ลูกกวาด':['#ff9fb5','#ffd86b','#a9e0ff'].map((c,i)=>`<path d="M${20+i*12} 150a${130-i*12} ${110-i*12} 0 0 1 ${260-i*24} 0" fill="none" stroke="${c}" stroke-width="10" opacity=".7"/>`).join('')};
+const s8=scene;scene=()=>{S.put=S.put||[];const h=s8().replace(/<path d="M232 138h62v38h-62z"[^>]*\/><path d="M224 142[^>]*\/><path d="M256 156[^>]*\/>/,(DECO[S.bg]||'')+HOUSE[S.house||'cottage'][3]);return h.replace('<g class="flat"',S.put.map(k=>FUR[k][3]).join('')+'<g class="flat"')};
+function get(id,cost){S.own=S.own||[];if(cost&&!S.own.includes(id)){if(S.coins<cost){alert(T('เหรียญไม่พอ','Not enough coins'));return false}S.coins-=cost;S.own.push(id)}return true}
+function house(k){if(get('h:'+k,HOUSE[k][2])){S.house=k;up()}}
+function fur(k){if(get('f:'+k,FUR[k][2])){S.put=S.put||[];S.put=S.put.includes(k)?S.put.filter(x=>x!=k):[...S.put,k];up()}}
+const view={chair:'8 228 64 72',tree:'292 196 74 114',frame:'84 100 58 48',lamp:'50 196 50 102',bed:'228 284 84 42',plant:'96 254 48 64'};
+const card=(on,svg,name,id,cost,used)=>`<button class="tile ${used?'sel':''}" onclick="${on}">${svg}<b>${name}</b><small>${used?'✓ '+T('ใช้อยู่','In use'):!cost||(S.own||[]).includes(id)?T('แตะเพื่อใช้','Tap to use'):cost+' 🪙'}</small></button>`;
+const thumb=c=>`<svg viewBox="0 0 90 60" width="100%">${['M0 0h90v60H0z','M0 30l20-14 18 10 24-16 28 20v30H0z','M0 33q25-10 45 0t45-2v29H0z','M0 43q30-8 55 3t35-1v15H0z','M0 52q35-10 90 2v6H0z'].map((d,i)=>shape(d,c[[0,2,3,4,5][i]])).join('')}</svg>`;
+V.ร้าน=()=>`<h2>🛍️ ${T('ร้านค้า','Shop')} · 🪙 ${S.coins}</h2>${scene()}<h3>${T('ฉากหลัง','Backgrounds')}</h3><div class="tiles">${Object.entries(BG).map(([k,v])=>{const c=v[1]?v.slice(1):['#d9b8f2','#ffd9d0','#a9a0dc','#b9dc9a','#f2b7d3','#c9a6ea'];return card(`bg('${k}')`,thumb(c).replace('</svg>',`<g transform="scale(.25)">${DECO[k]||''}</g></svg>`),k,'bg:'+k,v[0],(S.bg||'ทุ่งดอกไม้')==k)}).join('')}</div><h3>${T('แบบบ้าน','Houses')}</h3><div class="tiles">${Object.entries(HOUSE).map(([k,v])=>card(`house('${k}')`,`<svg viewBox="205 72 114 116" width="100%" height="90">${v[3]}</svg>`,T(v[0],v[1]),'h:'+k,v[2],(S.house||'cottage')==k)).join('')}</div><h3>${T('เฟอร์นิเจอร์ (แตะซ้ำเพื่อเก็บ)','Furniture (tap again to remove)')}</h3><div class="tiles t3">${Object.entries(FUR).map(([k,v])=>card(`fur('${k}')`,`<svg viewBox="${view[k]}" width="100%" height="60">${v[3]}</svg>`,T(v[0],v[1]),'f:'+k,v[2],(S.put||[]).includes(k))).join('')}</div><h3>${T('ชุดแต่งตัว','Outfits')}</h3>${outfits()}`;
+// chat with memory
+const pickOne=a=>a[Math.floor(Math.random()*a.length)];
+function reply(t){const q=t.toLowerCase(),c=S.ctx=S.ctx||{},name=S.name||'';
+if(c.t=='crisis'||/อยากตาย|ไม่อยากอยู่|ไม่อยากมีชีวิต|ฆ่าตัว|ทำร้ายตัว|suicid|kill myself|want to die|hurt myself|end my life/.test(q)){c.t='crisis';return T('เราเป็นห่วงคุณมากนะ ตอนนี้ปลอดภัยไหม โทรสายด่วนสุขภาพจิต 1323 หรือ 1669 ถ้าฉุกเฉิน และบอกคนที่ไว้ใจให้มาอยู่ด้วยนะ','I am really worried about you. Are you safe right now? In Thailand call 1323, or 1669 in an emergency, and ask someone you trust to be with you.')}
+const like=t.match(/(?:ชอบ|i like |i love )\s*(.{2,30})/i);if(like&&!/ไม่ชอบ/.test(t)){c.like=like[1].trim();return T(`จำไว้แล้วว่าคุณชอบ${c.like} ชอบตรงไหนที่สุดเหรอ`,`I will remember you like ${c.like}. What do you like most about it?`)}
+if(/เหนื่อย|เครียด|ท้อ|เศร้า|กังวล|tired|stress|sad|worr/.test(q)){c.t='bad';c.n=0;return T('ฟังดูหนักเลยนะ มันมาจากเรื่องอะไรเหรอ งาน คน หรืออย่างอื่น','That sounds heavy. Is it work, people, or something else?')}
+if(c.t=='bad'){c.n++;if(c.n==1){c.why=/งาน|เรียน|สอบ|work|study|exam/.test(q)?'work':/เพื่อน|แฟน|บ้าน|หัวหน้า|คน|friend|family|boss/.test(q)?'people':'other';return c.why=='work'?T('เรื่องงานนี่เอง ส่วนไหนที่กดดันที่สุด','So it is work. Which part weighs on you most?'):c.why=='people'?T('เรื่องคนใกล้ตัวทำให้ใจเหนื่อยได้จริง เกิดอะไรขึ้นเหรอ','People can be draining. What happened?'):T('เล่าเพิ่มได้ไหม เราอยากเข้าใจ','Can you tell me more? I want to understand.')}
+if(c.n==2)return c.why=='work'?T('ลองเลือกแค่ขั้นเล็กๆ ขั้นเดียว ทำ 25 นาทีแล้วพัก ไหวไหม','Could you pick one tiny step and do 25 minutes, then rest?'):T('เข้าใจเลย ตอนนี้อยากให้รับฟังเฉยๆ หรือช่วยคิดทางออก','I see. Do you want me to just listen, or help think it through?');
+if(c.n==3)return T('เราอยู่ตรงนี้นะ ตอนนี้รู้สึกเบาลงบ้างไหม','I am here. Do you feel any lighter now?');c.t='';return /ไม่|ยัง|no|not/.test(q)?T('ไม่เป็นไรเลย ลองคุยกับคนที่ไว้ใจหรือผู้เชี่ยวชาญ (1323) ด้วยนะ','That is okay. Talking with someone you trust or a professional (1323) may help.'):T('ดีใจที่ได้คุยกันนะ พักผ่อนด้วยล่ะ','I am glad we talked. Get some rest.')}
+if(/ดีใจ|สนุก|มีความสุข|สำเร็จ|เสร็จแล้ว|happy|great|done/.test(q)){c.t='good';return T('เย้! ดีใจด้วย เกิดอะไรดีๆ ขึ้นเหรอ','Yay! What good thing happened?')}
+if(c.t=='good'){c.t='';return T('เก่งมากเลย '+name+' จะให้รางวัลตัวเองยังไงดี','Well done, '+name+'. How will you treat yourself?')}
+if(/งาน|task/.test(q)){const o=S.tasks.filter(x=>!x.done);c.t=o.length?'task':'';return o.length?T(`ค้างอยู่ ${o.length} งาน เริ่มจาก “${o[0].name}” ดีไหม`,`${o.length} pending. Start with “${o[0].name}”?`):T('ไม่มีงานค้างเลย เก่งมาก','Nothing pending. Great!')}
+if(c.t=='task'){c.t='';return /ไม่|no/.test(q)?T('ได้เลย แล้วอยากเริ่มจากอันไหนก่อน','Sure. Which one would you start with?'):T('สู้ๆ นะ กดหน้าโฟกัสจับเวลา 25 นาที เดี๋ยวเรารอ','You can do it. Start the focus timer, I will wait.')}
+if(/กิน|ข้าว|หิว|eat|food|hungry/.test(q)){c.t='food';return T('เรื่องกิน! วันนี้คุณกินอะไรมาแล้วบ้าง','Food! What have you eaten today?')}
+if(c.t=='food'){c.t='';c.meal=t;return T('น่าอร่อยจัง อย่าลืมผักกับน้ำเปล่าด้วยนะ','Sounds tasty. Remember some veg and water.')}
+if(/สวัสดี|หวัดดี|hello|^hi/.test(q))return T(`สวัสดี ${name} `,`Hi ${name}. `)+(c.like?T(`วันนี้ได้อยู่กับ${c.like}บ้างไหม`,`Did you get some ${c.like} time today?`):T('วันนี้เป็นยังไงบ้าง','How is your day?'));
+if(/จำ|remember|ชอบอะไร/.test(q))return c.like?T(`จำได้สิ คุณชอบ${c.like}`,`Of course. You like ${c.like}.`):T('ยังไม่รู้เลยว่าคุณชอบอะไร บอกหน่อยสิ','Tell me something you like.');
+return pickOne([T('อื้ม แล้วยังไงต่อเหรอ','And then what happened?'),T('เรื่องนี้ทำให้คุณรู้สึกยังไง','How did that make you feel?'),T('น่าสนใจ เล่าอีกหน่อยสิ','Tell me a bit more.')])}
+send=t=>{t=(t||$('msg').value).trim();if(!t)return;S.msgs=[...(S.msgs||[]),[1,t],[0,reply(t)]].slice(-60);up()};
+V.ข้อความ=()=>{setTimeout(()=>{const e=$('log');if(e)e.scrollTop=1e6});return `<div class="c">${pet()}<div id="log">${(S.msgs||[]).map(x=>`<p class="bub ${x[0]?'me':''}">${esc(x[1])}</p>`).join('')}</div><div class="chips">${[T('วันนี้เหนื่อยจัง','I am tired'),T('มีงานอะไรค้าง','My tasks?'),T('วันนี้มีความสุข','I am happy')].map(x=>`<button onclick="send('${x}')">${x}</button>`).join('')}</div><div class="r"><input id="msg" style="flex:1" onkeydown="if(event.key=='Enter'&&!event.isComposing)send()"><button class="p" onclick="send()">➤</button></div></div>`};
+ME&&draw();
+</script>
+<style>#log{max-height:45vh;overflow:auto}.bub{width:fit-content;max-width:80%;padding:8px 14px;border-radius:18px;background:#f4e6fd;color:#4a2b3a}.bub.me{margin-left:auto;background:#d889ee;color:#fff}.tile.sel{outline:3px solid var(--a)}</style>
+<script>
+// login: PIN every time, delete account
+const okPin=p=>/^\d{4,6}$/.test(p);
+login=()=>{const th=LANG=='th';$('n').style.display='none';$('m').innerHTML=`<div class="c" style="text-align:center"><button onclick="setLang()">ไทย / English</button><h2>Mochi Planner 🐾</h2>${USERS.map((u,i)=>`<div class="c"><b>${esc(u.name)}</b><div class="r"><input id="pin${i}" type="password" inputmode="numeric" maxlength="6" style="flex:1;min-width:0" placeholder="${u.pin?'PIN':th?'ตั้ง PIN 4–6 หลัก':'Set a 4–6 digit PIN'}"><button class="p" onclick="enter(${i})">${th?'เข้า':'Enter'}</button><button onclick="drop(${i})" aria-label="ลบบัญชี">🗑️</button></div></div>`).join('')}<h3>${th?'สร้างบัญชีใหม่':'Create account'}</h3><input id="un" maxlength="20" placeholder="${th?'ชื่อของคุณ':'Your name'}"><br><br><input id="up" type="password" inputmode="numeric" maxlength="6" placeholder="PIN ${th?'4–6 หลัก':'(4–6 digits)'}"><br><br><button class="p" onclick="signup()">${th?'เริ่มใช้งาน':'Start'}</button></div>`};
+open_=id=>{try{id?sessionStorage.setItem('mochiGo',id):sessionStorage.removeItem('mochiGo')}catch(e){}location.reload()};
+const badPin=()=>alert(T('PIN ต้องเป็นตัวเลข 4–6 หลัก','PIN must be 4–6 digits'));
+signup=()=>{const name=$('un').value.trim(),pin=$('up').value;if(!name)return;if(!okPin(pin))return badPin();const old=!USERS.length&&localStorage.getItem('mochi'),id='mochi_'+Date.now();if(old){localStorage.setItem(id,old);localStorage.removeItem('mochi')}USERS.push({id,name,pin});put('mochiUsers',USERS);open_(id)};
+function check(i){const u=USERS[i],p=$('pin'+i).value;if(!u.pin){if(!okPin(p)){badPin();return}u.pin=p;put('mochiUsers',USERS)}if(p!==u.pin){alert(T('PIN ไม่ถูกต้อง','Wrong PIN'));return}return u}
+enter=i=>{const u=check(i);if(u)open_(u.id)};
+function drop(i){const u=check(i);if(!u||!confirm(T('ลบบัญชีนี้และข้อมูลทั้งหมดถาวร?','Permanently delete this account and its data?')))return;localStorage.removeItem(u.id);USERS.splice(i,1);put('mochiUsers',USERS);login()}
+// clothes worn by the 3D pet
+const CL={shirt:['เสื้อยืด','T-shirt','👕','#6fb7f0',0],stripe:['เสื้อลายทาง','Striped top','🎽','#f27b9b',30],hoodie:['ฮู้ดดี้','Hoodie','🧥','#a98be0',45],dress:['ชุดกระโปรง','Dress','👗','#ff9fc6',50],rain:['เสื้อกันฝน','Raincoat','🌧️','#ffd23f',40],school:['ชุดนักเรียน','School uniform','🎒','#ffffff',35],santa:['ชุดแดงไหน','Red suit','🎅','#e0314b',60],royal:['ชุดเจ้าหญิง','Royal gown','👑','#8fd8c8',90]};
+function cloth(k){if(get('c:'+k,CL[k][4])){S.cloth=S.cloth==k?'':k;built=null;up()}}
+const b0=build;build=()=>{b0();const k=S.cloth;if(!CL[k])return;const col=CL[k][3],add=(geo,c,x,y,z)=>{const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:c,side:2}));m.position.set(x,y,z);G.add(m);return m};
+add(new THREE.SphereGeometry(.635,28,18,0,Math.PI*2,.9,1.6),col,0,.65,-.15).scale.set(1,.9,1.1);
+const ring=(r,y,c,t=.05)=>{const m=add(new THREE.TorusGeometry(r,t,8,32),c,0,y,-.1);m.rotation.x=Math.PI/2;m.scale.y=1.1};
+ring(.47,1,k=='santa'||k=='royal'?'#ffffff':col,.07);
+if(k=='stripe'){ring(.63,.75,'#ffffff');ring(.61,.52,'#ffffff')}
+if(k=='dress'||k=='royal'||k=='santa')add(new THREE.CylinderGeometry(.55,k=='royal'?1:.85,.45,28,1,true),col,0,.42,-.15);
+if(k=='santa')ring(.64,.65,'#222222');if(k=='school')ring(.64,.6,'#2b3a67',.12);
+if(k=='hoodie')add(new THREE.SphereGeometry(.35,18,12),col,0,1.15,-.45);
+if(k=='school'||k=='rain')for(const y of [.95,.72])add(new THREE.SphereGeometry(.05,10,8),'#2b3a67',0,y,.55)};
+const clothes=()=>`<h3>${T('เสื้อผ้า (แตะซ้ำเพื่อถอด)','Clothes (tap again to take off)')}</h3><div class="tiles t3">${Object.entries(CL).map(([k,v])=>tile(`cloth('${k}')`,v[2],T(v[0],v[1]),S.cloth==k?'✓':!v[4]||(S.own||[]).includes('c:'+k)?T('ใส่','Wear'):v[4]+' 🪙')).join('')}</div>`;
+// more houses, furniture, garden
+Object.assign(HOUSE,{thai:['บ้านทรงไทย','Thai house',100,wall(228,140,68,30,'#c98a55')+wall(236,170,6,18,'#8a5a3c')+wall(282,170,6,18,'#8a5a3c')+shape('M210 144q35-18 52-68q17 50 52 68z','#a8453f')+wall(254,148,16,22,'#6b3f2a')],
+igloo:['อิกลู','Igloo',80,shape('M214 185q0-70 48-70t48 70z','#eef8ff')+shape('M247 185v-20q15-20 30 0v20z','#7fa9d0')],
+modern:['บ้านโมเดิร์น','Modern house',110,wall(218,135,90,50,'#f4f4f6')+wall(232,108,66,30,'#8ea4c8')+wall(228,146,36,26,'#9fd8f5')+wall(278,152,18,33,'#d9a15c')],
+tree:['บ้านต้นไม้','Treehouse',130,wall(254,140,16,48,'#8a5a3c')+dot(232,112,26,'#6fb57a')+dot(292,112,26,'#6fb57a')+dot(262,95,30,'#86c98a')+wall(238,118,48,36,'#e8b77a')+shape('M232 120l30-26 30 26z','#a5647f')+dot(262,137,9,'#9fd8f5')]});
+const item=(k,th,en,cost,svg,vb)=>{FUR[k]=[th,en,cost,svg];view[k]=vb};
+item('sofa','โซฟา','Sofa',55,wall(12,296,66,22,'#8fb8f0')+wall(18,278,54,22,'#a9caf6')+wall(8,288,12,30,'#6f98d8')+wall(70,288,12,30,'#6f98d8'),'4 272 82 50');
+item('shelf','ชั้นหนังสือ','Bookshelf',50,wall(10,150,42,62,'#c9a184')+[0,1,2,3].map(i=>wall(14+i*9,156,7,20,['#ef6f7e','#8fb8f0','#ffd86b','#86c98a'][i])+wall(14+i*9,183,7,22,['#a98be0','#ff9fc6','#6fb57a','#f5a623'][i])).join(''),'6 146 50 70');
+item('rug','พรม','Rug',20,`<ellipse cx="180" cy="308" rx="72" ry="17" fill="#ffc2d4" stroke="#fff" stroke-width="5"/>`,'104 286 152 44');
+item('balloon','ลูกโป่ง','Balloons',25,wall(168,80,2,45,'#8d6a7a')+dot(160,75,13,'#ff8fc0')+dot(180,68,13,'#8fd8f4')+dot(172,90,13,'#ffd86b'),'142 50 56 80');
+item('apple','ต้นแอปเปิล','Apple tree',40,wall(178,160,10,35,'#8a5a3c')+dot(183,145,27,'#6fb57a')+[[170,140],[192,135],[186,157]].map(p=>dot(...p,5,'#e0314b')).join(''),'152 114 62 84');
+item('sakura','ต้นซากุระ','Sakura tree',65,wall(130,165,9,35,'#8a5a3c')+dot(120,150,18,'#ffb7d0')+dot(148,150,18,'#ffb7d0')+dot(134,136,21,'#ff9fc0'),'98 112 72 90');
+item('flowers','แปลงดอกไม้','Flower bed',30,wall(284,310,70,12,'#a5724f')+[0,1,2,3,4].map(i=>wall(292+i*13,298,3,14,'#6fb57a')+dot(293+i*13,297,6,i%2?'#ffd86b':'#ff6f9f')).join(''),'282 286 76 40');
+item('pond','บ่อปลา','Fish pond',70,`<ellipse cx="305" cy="205" rx="44" ry="16" fill="#7fd0ee" stroke="#d8cfc0" stroke-width="6"/>`+shape('M292 205q12-10 24 0q-12 10-24 0l-8-6v12z','#ff9a3c'),'256 182 98 46');
+item('fence','รั้วขาว','White fence',35,wall(0,215,120,6,'#fff')+[...Array(8)].map((_,i)=>wall(3+i*15,202,8,32,'#fff')).join(''),'0 196 122 44');
+item('swing','ชิงช้า','Swing',60,wall(62,135,5,75,'#8a5a3c')+wall(112,135,5,75,'#8a5a3c')+wall(60,132,60,6,'#8a5a3c')+wall(76,138,2,45,'#555')+wall(100,138,2,45,'#555')+wall(72,182,34,7,'#f29cbb'),'54 128 72 86');
+const shopBase=V.ร้าน;V.ร้าน=()=>shopBase().replace(T('เฟอร์นิเจอร์ (','เฟอร์นิเจอร์และสวน ('),T('เฟอร์นิเจอร์และสวน (','Furniture & garden (')).replace('Furniture (','Furniture & garden (')+clothes();
+const dressBase=V.แต่งตัว;V.แต่งตัว=()=>dressBase()+clothes();
+ME?draw():login();
+</script>
+<style>body{background:var(--bg)!important}.c{background:var(--c)}.p,nav .on,.bub.me,.g .p{background-color:var(--a)!important;color:#fff}nav button{color:#5b4a6b}</style>
+<script>
+// accounts: no reload, no popups
+const DEF=JSON.stringify({tasks:[],habits:[],diary:{},coins:0,own:['pink'],theme:'pink',wear:''});
+let note='',dropping=-1;
+open_=id=>{if(timer){clearInterval(timer);timer=null;left=1500}if(A){SC.remove(P);A=null;P=null}if(M)M.innerHTML='';built=null;quick=false;tab='หน้าแรก';
+ME=USERS.find(u=>u.id===id)||null;KEY=ME?ME.id:'mochi_none';S=Object.assign(JSON.parse(DEF),ME?read(KEY,{}):{});if(ME){S.name=ME.name;$('n').style.display='';draw()}else login()};
+logout=()=>{note='';open_(null)};
+const say3=m=>{note=m;login()};
+login=()=>{const th=LANG=='th';$('n').style.display='none';$('m').innerHTML=`<div class="c" style="text-align:center"><button onclick="setLang()">ไทย / English</button><h2>Mochi Planner 🐾</h2><p role="alert" style="color:#d6336c">${note}</p>${USERS.map((u,i)=>`<div class="c"><b>${esc(u.name)}</b><div class="r"><input id="pin${i}" type="password" inputmode="numeric" autocomplete="off" style="flex:1;min-width:0" placeholder="${u.pin?'PIN':th?'ตั้ง PIN 4–6 หลัก':'Set a 4–6 digit PIN'}" onkeydown="if(event.key=='Enter')enter(${i})"><button class="p" onclick="enter(${i})">${th?'เข้า':'Enter'}</button><button onclick="dropping=${i};note='';login()" aria-label="ลบบัญชี">🗑️</button></div>${dropping==i?`<p>${th?'ลบบัญชีนี้และข้อมูลทั้งหมดถาวร?':'Permanently delete this account and its data?'}</p><button class="p" onclick="drop(${i})">${th?'ยืนยันลบ':'Delete'}</button> <button onclick="dropping=-1;login()">${th?'ยกเลิก':'Cancel'}</button>`:''}</div>`).join('')}<h3>${th?'สร้างบัญชีใหม่':'Create account'}</h3><input id="un" maxlength="20" placeholder="${th?'ชื่อของคุณ':'Your name'}"><br><br><input id="up" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="PIN ${th?'4–6 หลัก':'(4–6 digits)'}"><br><br><button class="p" onclick="signup()">${th?'เริ่มใช้งาน':'Start'}</button></div>`};
+const PINMSG=()=>T('PIN ต้องเป็นตัวเลข 4–6 หลัก','PIN must be 4–6 digits');
+signup=()=>{const name=$('un').value.trim(),pin=$('up').value.trim();if(!name)return say3(T('กรุณาใส่ชื่อ','Enter a name'));if(!okPin(pin))return say3(PINMSG());const id='mochi_'+Date.now();try{const old=!USERS.length&&localStorage.getItem('mochi');if(old){localStorage.setItem(id,old);localStorage.removeItem('mochi')}USERS.push({id,name,pin});put('mochiUsers',USERS)}catch(e){}note='';open_(id)};
+enter=i=>{const u=USERS[i],p=$('pin'+i).value.trim();if(!u.pin){if(!okPin(p))return say3(PINMSG());u.pin=p;try{put('mochiUsers',USERS)}catch(e){}}if(p!==String(u.pin))return say3(T('PIN ไม่ถูกต้อง','Wrong PIN'));note='';open_(u.id)};
+drop=i=>{const [u]=USERS.splice(i,1);try{localStorage.removeItem(u.id);put('mochiUsers',USERS)}catch(e){}dropping=-1;say3(T('ลบบัญชีแล้ว','Account deleted'))};
+// shop pictures: render the real 3D pet wearing each item
+const shots={};
+function snap(c,w){const key=[S.kind,c,w].join();if(shots[key])return shots[key];if(!window.THREE)return '';try{if(!R)init3d();const oc=S.cloth,ow=S.wear;S.cloth=c;S.wear=w;build();S.cloth=oc;S.wear=ow;if(P)P.visible=false;CAM.position.set(0,1.7,6);CAM.lookAt(0,1.25,0);R.render(SC,CAM);shots[key]=R.domElement.toDataURL();CAM.position.set(0,2,7);CAM.lookAt(0,1.1,0);if(P)P.visible=true;built=null}catch(e){return ''}return shots[key]}
+const pic=(c,w,col)=>{const u=snap(c,w);return u?`<img src="${u}" alt="" style="width:135%;margin:0 -17%">`:`<svg viewBox="0 0 60 50" width="100%"><path d="M18 6l-14 10 7 10 6-4v22h26V22l6 4 7-10-14-10q-12 10-24 0z" fill="${col}" stroke="#a87b86"/></svg>`};
+const frame=(vb,svg)=>{const [x,y,w,h]=vb.split(' ').map(Number);return `<svg viewBox="${vb}" width="100%" height="90" style="border-radius:16px;background:#cfeaff"><rect x="${x-w}" y="${y+h*.72}" width="${w*3}" height="${h}" fill="#b9dc9a"/><ellipse cx="${x+w/2}" cy="${y+h*.9}" rx="${w*.4}" ry="${h*.07}" fill="#0002"/>${svg}</svg>`};
+const price=(id,c,used)=>used?'✓ '+T('ใช้อยู่','In use'):!c||(S.own||[]).includes(id)?T('แตะเพื่อใช้','Tap to use'):c+' 🪙';
+const wardrobe=()=>`<h3>${T('เสื้อผ้า (แตะซ้ำเพื่อถอด)','Clothes (tap again to take off)')}</h3><div class="tiles">${Object.entries(CL).map(([k,v])=>`<button class="tile ${S.cloth==k?'sel':''}" onclick="cloth('${k}')">${pic(k,'',v[3])}<b>${T(v[0],v[1])}</b><small>${price('c:'+k,v[4],S.cloth==k)}</small></button>`).join('')}</div><h3>${T('เครื่องประดับ','Accessories')}</h3><div class="tiles">${Object.entries(ITEMS).map(([k,v])=>`<button class="tile ${S.wear==k?'sel':''}" onclick="buy('${k}',${v[1]})">${pic('',k,'#ddd')}<small>${price(k,v[1],S.wear==k)}</small></button>`).join('')}</div>`;
+V.แต่งตัว=()=>`<div class="c">${pet()}</div>${wardrobe()}`;
+// more houses
+const H=(k,th,en,c,s)=>HOUSE[k]=[th,en,c,s];
+H('berry','บ้านสตรอว์เบอร์รี','Strawberry house',90,shape('M262 188q-55-25-48-70q48-22 96 0q7 45-48 70z','#ff6f86')+shape('M225 108l20 4 17-22 17 22 20-4-18 20h-38z','#6fb57a')+[[232,135],[292,135],[240,160],[284,160],[262,125]].map(p=>dot(...p,2.5,'#fff1a8')).join('')+shape('M251 186v-24q11-16 22 0v24z','#a5483f'));
+H('cup','บ้านคัพเค้ก','Cupcake house',100,shape('M225 135h74l-10 52h-54z','#f6b56b')+dot(237,128,20,'#ffd1e3')+dot(287,128,20,'#ffd1e3')+dot(262,118,29,'#ffe3ef')+dot(262,86,9,'#e0314b')+wall(252,156,20,31,'#8a5a3c'));
+H('cat','บ้านหน้าแมว','Cat house',95,shape('M220 135l4-52 30 28h16l30-28 4 52v50h-84z','#ffd9a8')+dot(243,135,5,'#4a2b3a')+dot(281,135,5,'#4a2b3a')+shape('M247 185v-18q15-22 30 0v18z','#a5647f'));
+H('loft','ลอฟต์สุดเท่','Cool loft',130,wall(216,112,94,75,'#3b3f4c')+wall(212,104,102,10,'#1f222b')+wall(224,122,46,30,'#ffd86b')+wall(280,122,20,30,'#8fd8f4')+wall(280,160,20,27,'#d9845f')+wall(224,162,46,5,'#8a8f9e'));
+H('rocket','ฐานจรวด','Rocket base',180,shape('M262 68q38 35 28 105h-56q-10-70 28-105z','#e8ecf5')+shape('M236 140l-24 46h28zM288 140l24 46h-28z','#e0314b')+dot(262,120,14,'#6fb7f0')+wall(250,152,24,32,'#59627a'));
+H('japan','บ้านญี่ปุ่น','Japanese house',140,wall(228,140,68,47,'#f3e7d3')+shape('M206 144q30-8 38-36h36q8 28 38 36z','#34495e')+[236,256,276].map(x=>wall(x,152,14,35,'#c9a184')).join(''));
+V.ร้าน=()=>`<h2>🛍️ ${T('ร้านค้า','Shop')} · 🪙 ${S.coins}</h2>${scene()}<h3>${T('ฉากหลัง','Backgrounds')}</h3><div class="tiles">${Object.entries(BG).map(([k,v])=>{const c=v[1]?v.slice(1):['#d9b8f2','#ffd9d0','#a9a0dc','#b9dc9a','#f2b7d3','#c9a6ea'];return `<button class="tile ${(S.bg||'ทุ่งดอกไม้')==k?'sel':''}" onclick="bg('${k}')">${thumb(c).replace('</svg>',`<g transform="scale(.25)">${DECO[k]||''}</g></svg>`)}<b>${k}</b><small>${price('bg:'+k,v[0],(S.bg||'ทุ่งดอกไม้')==k)}</small></button>`}).join('')}</div><h3>${T('แบบบ้าน','Houses')}</h3><div class="tiles">${Object.entries(HOUSE).map(([k,v])=>card(`house('${k}')`,frame('202 62 120 136',v[3]),T(v[0],v[1]),'h:'+k,v[2],(S.house||'cottage')==k)).join('')}</div><h3>${T('เฟอร์นิเจอร์และสวน (แตะซ้ำเพื่อเก็บ)','Furniture & garden (tap again to remove)')}</h3><div class="tiles">${Object.entries(FUR).map(([k,v])=>card(`fur('${k}')`,frame(view[k],v[3]),T(v[0],v[1]),'f:'+k,v[2],(S.put||[]).includes(k))).join('')}</div>${wardrobe()}`;
+ME?draw():login();
+</script>
+<script>
+// detailed clothes
+function fabric(col,k){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');if(g){g.fillStyle=col;g.fillRect(0,0,256,256);
+if(k=='stripe'){g.fillStyle='#fff';for(let y=0;y<256;y+=36)g.fillRect(0,y,256,14)}
+if(k=='dress'){g.fillStyle='#fff';for(let y=14;y<256;y+=32)for(let x=(y%64)/2;x<256;x+=32){g.beginPath();g.arc(x,y,5,0,7);g.fill()}}
+if(k=='royal'){g.fillStyle='#fff6b0';for(let i=0;i<90;i++)g.fillRect((i*97)%256,(i*59)%256,4,4)}
+for(let i=0;i<256;i+=4){g.fillStyle='#0000000c';g.fillRect(i,0,1,256);g.fillStyle='#ffffff14';g.fillRect(0,i,256,1)}}
+return new THREE.CanvasTexture(c)}
+build=()=>{b0();const k=S.cloth;if(!CL[k])return;const col=CL[k][3],tex=fabric(col,k),trim=k=='santa'||k=='royal'||k=='school'?'#ffffff':'#f7eefc',navy='#2b3a67';
+const put3=(geo,c,x,y,z,map)=>{const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:map?'#ffffff':c,map:map||null,roughness:k=='rain'?.25:.9,side:2}));m.position.set(x,y,z);G.add(m);return m};
+const ring=(r,y,c,t)=>{const m=put3(new THREE.TorusGeometry(r,t,10,48),c,0,y,-.15);m.rotation.x=Math.PI/2;m.scale.y=1.1};
+put3(new THREE.SphereGeometry(.64,40,24,0,Math.PI*2,.75,1.75),col,0,.65,-.15,tex).scale.set(1,.9,1.1);
+ring(.45,1.04,trim,.05);ring(.54,.36,k=='santa'?'#ffffff':col,.06);
+for(const d of [-1,1]){const h=put3(new THREE.TorusGeometry(.17,.028,10,32),trim,d*.635,.76,-.1);h.rotation.y=Math.PI/2;h.scale.y=1.2;const col2=put3(new THREE.ConeGeometry(.13,.26,3),trim,d*.16,.99,.55);col2.rotation.set(-.4,0,d*2.2);col2.scale.z=.25}
+if(k=='dress'||k=='royal'||k=='santa'){const geo=new THREE.CylinderGeometry(.56,k=='royal'?1:.86,k=='royal'?.55:.42,64,6,true),p=geo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),low=p.getY(i)<0?1:.3,f=1+Math.sin(Math.atan2(z,x)*14)*.07*low;p.setX(i,x*f);p.setZ(i,z*f)}geo.computeVertexNormals();put3(geo,col,0,.4,-.15,tex);ring(.6,.62,k=='santa'?'#222222':trim,.045)}
+if(k=='hoodie'){put3(new THREE.SphereGeometry(.4,24,16),col,0,1.12,-.48,tex).scale.set(1.2,.8,.8);put3(new THREE.BoxGeometry(.48,.2,.06),col,0,.55,.54,tex);for(const d of [-1,1])put3(new THREE.CylinderGeometry(.018,.018,.3,8),'#ffffff',d*.1,.86,.58)}
+else if(k!='royal'&&k!='dress')for(const y of [.9,.73,.56])put3(new THREE.SphereGeometry(.035,12,10),k=='santa'||k=='school'?navy:'#ffffff',0,y,y<.6?.54:.57);
+if(k=='school'){ring(.64,.55,navy,.08);for(const d of [-1,1]){const t=put3(new THREE.ConeGeometry(.09,.22,4),navy,d*.1,.9,.62);t.rotation.z=d*2.4}}
+if(k=='shirt'||k=='stripe')put3(new THREE.BoxGeometry(.18,.16,.03),col,.24,.78,.52,tex);
+if(k=='dress'||k=='royal'){for(const d of [-1,1])put3(new THREE.SphereGeometry(.09,16,12),'#ff5c93',d*.1,.92,.6).scale.set(1.3,.8,.5);put3(new THREE.SphereGeometry(.05,12,10),'#ffd86b',0,.92,.65)}};
+// PIN recovery
+const code=()=>String(Math.floor(100000+Math.random()*900000));
+let forgot=-1;
+const ensure=()=>{if(ME&&!ME.code){ME.code=code();try{put('mochiUsers',USERS)}catch(e){}return true}};
+const op0=open_;open_=id=>{op0(id);if(ensure())alert(T('รหัสกู้คืนของคุณคือ ','Your recovery code: ')+ME.code+T(' จดเก็บไว้ ดูได้อีกที่หน้าตั้งค่า',' — write it down. It is also in Settings.'))};
+const lg0=login;login=()=>{lg0();const th=LANG=='th';USERS.forEach((u,i)=>{const box=$('pin'+i).closest('.c');box.insertAdjacentHTML('beforeend',forgot==i?`<div>${u.code?`<input id="rc" inputmode="numeric" placeholder="${th?'รหัสกู้คืน 6 หลัก':'6-digit recovery code'}">`:`<small>${th?'บัญชีนี้ยังไม่มีรหัสกู้คืน ตั้ง PIN ใหม่ได้เลย':'No recovery code yet. Set a new PIN.'}</small>`}<input id="np" type="password" inputmode="numeric" maxlength="6" placeholder="${th?'PIN ใหม่':'New PIN'}"><button class="p" onclick="recover(${i})">${th?'ตั้ง PIN ใหม่':'Reset PIN'}</button></div>`:`<button onclick="forgot=${i};note='';login()">${th?'ลืม PIN?':'Forgot PIN?'}</button>`)})};
+function recover(i){const u=USERS[i],p=$('np').value.trim();if(u.code&&$('rc').value.trim()!==u.code)return say3(T('รหัสกู้คืนไม่ถูกต้อง','Wrong recovery code'));if(!okPin(p))return say3(PINMSG());u.pin=p;try{put('mochiUsers',USERS)}catch(e){}forgot=-1;note='';open_(u.id)}
+const st0=V.ตั้งค่า;V.ตั้งค่า=()=>{ensure();return st0()+`<div class="c">🔑 ${T('รหัสกู้คืน PIN','PIN recovery code')}: <b>${ME.code}</b></div>`};
+ME?draw():login();
+</script>
+<script>
+// arms + 8 more outfits (each built on an existing cut, then detailed)
+const EXTRA={sailor:['ชุดกะลาสี','Sailor suit','⚓','#f8fbff',55,'shirt'],overall:['เอี๊ยมยีนส์','Denim overalls','👖','#f4d35e',50,'shirt'],suit:['สูททักซิโด้','Tuxedo','🤵','#2b2d38',80,'shirt'],pajama:['ชุดนอนลายจุด','Dotted pajamas','🌙','#8fa8e8',45,'dress'],kimono:['ยูกาตะ','Yukata','🌸','#e8668a',75,'dress'],thai:['ชุดไทย','Thai dress','🪷','#c9962f',90,'royal'],jersey:['เสื้อกีฬา','Sports jersey','⚽','#2fa56b',40,'stripe'],bee:['ชุดผึ้งน้อย','Bee costume','🐝','#ffd23f',65,'shirt']};
+Object.assign(CL,EXTRA);
+const b1=build;build=()=>{const k=S.cloth,x=EXTRA[k];if(x){const base=x[5],keep=CL[base];CL[base]=[...keep.slice(0,3),x[3],keep[4]];S.cloth=base;try{b1()}finally{CL[base]=keep;S.cloth=k}}else b1();
+const put4=(geo,c,px,py,pz)=>{const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:c,roughness:.85,side:2}));m.position.set(px,py,pz);G.add(m);return m},box=(w,h,c,px,py,pz)=>put4(new THREE.BoxGeometry(w,h,.04),c,px,py,pz),orb4=(r,c,px,py,pz)=>put4(new THREE.SphereGeometry(r,16,12),c,px,py,pz),fur=PETS[S.kind||'bunny'][1];
+if(k=='sailor'){for(const d of [-1,1]){box(.36,.12,'#24457a',d*.17,.95,.57).rotation.z=d*.6}box(.12,.26,'#e0314b',0,.76,.6)}
+if(k=='overall'){box(.56,.4,'#4a76b8',0,.66,.55);for(const d of [-1,1]){box(.09,.45,'#4a76b8',d*.26,.93,.52);orb4(.04,'#ffd86b',d*.23,.82,.59)}box(.24,.14,'#3b609a',0,.62,.59);put4(new THREE.SphereGeometry(.65,32,18,0,Math.PI*2,1.75,.8),'#4a76b8',0,.65,-.15).scale.set(1,.9,1.1)}
+if(k=='suit'){box(.24,.46,'#ffffff',0,.76,.57);for(const d of [-1,1]){box(.1,.44,'#111319',d*.17,.77,.59).rotation.z=-d*.25;orb4(.08,'#e0314b',d*.09,.98,.62).scale.set(1.3,.8,.5)}}
+if(k=='pajama'){const c=put4(new THREE.ConeGeometry(.28,.6,24),'#8fa8e8',.22,2.02,.15);c.rotation.z=-.5;orb4(.1,'#ffffff',.39,2.3,.15)}
+if(k=='kimono'){for(const d of [-1,1])box(.1,.5,'#fff4f7',d*.1,.86,.6).rotation.z=-d*.45;box(.66,.18,'#6b3f8f',0,.6,.65);orb4(.07,'#ffd86b',0,.6,.69)}
+if(k=='thai'){box(.13,.85,'#a82f45',0,.78,.64).rotation.z=.75;for(let i=0;i<9;i++)orb4(.04,'#ffe27a',(i-4)*.1,.99-Math.abs(i-4)*-.015,.57);orb4(.08,'#ffe27a',.27,1.02,.6)}
+if(k=='jersey'){box(.08,.3,'#ffffff',.04,.74,.63);box(.14,.06,'#ffffff',-.01,.87,.63)}
+if(k=='bee'){for(const y of [.82,.55]){const r=put4(new THREE.TorusGeometry(.64,.07,10,48),'#2b2430',0,y,-.15);r.rotation.x=Math.PI/2;r.scale.y=1.1}for(const d of [-1,1]){orb4(.35,'#dff4ff',d*.55,1.15,-.55).scale.set(1,1.25,.15);put4(new THREE.CylinderGeometry(.015,.015,.35,8),'#2b2430',d*.2,2.05,.2).rotation.z=-d*.35;orb4(.07,'#2b2430',d*.27,2.23,.2)}}};
+const st1=V.ตั้งค่า;V.ตั้งค่า=()=>st1()+`<div class="c"><small>${T('สำรองข้อมูล = ดาวน์โหลดไฟล์ mochi-backup.json เก็บไว้ เมื่อย้ายเครื่องหรือข้อมูลหาย ให้สร้างบัญชี แล้วกด กู้คืน และเลือกไฟล์นั้น','Back up downloads mochi-backup.json. On a new phone, create an account, tap Restore and choose that file.')}</small></div>`;
+ME?draw():login();
+</script>
+<script>
+let chosen='';
+const d0=draw;draw=()=>{if(ME&&!S.kind){onboard();return}$('n').style.display='';d0()};
+function onboard(){$('n').style.display='none';const nm=$('pn')?$('pn').value:S.petName||'';
+$('m').innerHTML=`<div class="c" style="text-align:center"><h2>${T('เลือกเพื่อนของคุณ','Choose your pet')}</h2><div class="tiles">${Object.entries(PETS).map(([k,v])=>{S.kind=k;const art=pet().split('</svg>')[0].replace('class="pet"','')+'</svg>';delete S.kind;return `<button class="tile ${chosen==k?'sel':''}" onclick="chosen='${k}';onboard()">${art.replace('width="150" height="140"','width="100" height="94"')}<b>${T(v[0],k[0].toUpperCase()+k.slice(1))}</b></button>`}).join('')}</div><input id="pn" maxlength="20" placeholder="${T('ตั้งชื่อน้อง','Name your pet')}"><p id="perr" role="alert" style="color:#d6336c"></p><button class="p" onclick="adopt()">${T('เริ่มเลี้ยงเลย','Start')}</button></div>`;$('pn').value=nm}
+function adopt(){const n=$('pn').value.trim();if(!chosen||!n){$('perr').textContent=T('เลือกสัตว์เลี้ยงและตั้งชื่อก่อนนะ','Pick a pet and give it a name');return}S.kind=chosen;S.petName=n;chosen='';tab='หน้าแรก';$('pn').value='';up()}
+ME?draw():login();
+</script>
+<script>
+// 3D accessories
+const b2=build;build=()=>{const w=S.wear;S.wear='';try{b2()}finally{S.wear=w}built=(S.kind||'bunny')+w;if(!ITEMS[w])return;
+const g=new THREE.Group();G.add(g);
+const add5=(geo,c,x=0,y=0,z=0,metal=0,p=g)=>{const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:c,metalness:metal,roughness:metal?.3:.6,side:2}));m.position.set(x,y,z);p.add(m);return m},
+ball=(r,c,x,y,z,m)=>add5(new THREE.SphereGeometry(r,20,14),c,x,y,z,m),tube=(a,b,h,c,x,y,z,m)=>add5(new THREE.CylinderGeometry(a,b,h,32),c,x,y,z,m),ring=(r,t,c,x,y,z,m)=>add5(new THREE.TorusGeometry(r,t,10,36),c,x,y,z,m),
+bowAt=(c,s)=>{for(const d of [-1,1]){const l=add5(new THREE.ConeGeometry(.14,.26,24),c,d*.13*s,0,0);l.rotation.z=d*Math.PI/2;l.scale.set(s,s,.45*s);const t=add5(new THREE.BoxGeometry(.07*s,.22*s,.03),c,d*.06*s,-.15*s,0);t.rotation.z=d*.35}ball(.07*s,c,0,0,.03)};
+if(w=='bow'){g.position.set(.4,1.86,.57);g.rotation.z=-.4;bowAt('#ff4f8b',1)}
+if(w=='ribbon'){g.position.set(0,.98,.7);bowAt('#e0314b',1.1);ball(.07,'#ffd86b',0,-.1,.05,.8)}
+if(w=='flower'){g.position.set(-.43,1.83,.6);g.rotation.y=-.45;for(let i=0;i<6;i++){const a=i*Math.PI/3;ball(.11,'#ffa6c9',Math.cos(a)*.13,Math.sin(a)*.13,0).scale.z=.35}ball(.08,'#ffc928',0,0,.05);const l=ball(.11,'#6fb57a',.18,-.14,-.04);l.scale.set(1.3,.6,.25);l.rotation.z=-.7}
+if(w=='star'){g.position.set(.43,1.82,.62);g.rotation.y=.45;const s=new THREE.Shape();for(let i=0;i<10;i++){const a=i*Math.PI/5+Math.PI/2,r=i%2?.085:.19;s[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}add5(new THREE.ExtrudeGeometry(s,{depth:.04,bevelEnabled:true,bevelSize:.015,bevelThickness:.015,bevelSegments:2}),'#ffc928',0,0,0,.6)}
+if(w=='glasses'){g.position.set(0,1.47,.9);for(const d of [-1,1]){ring(.16,.022,'#3a2b35',d*.23,0,0,.5);const l=add5(new THREE.CircleGeometry(.15,32),'#bfe6ff',d*.23,0,-.005);l.material.transparent=true;l.material.opacity=.25;const arm=tube(.018,.018,.5,'#3a2b35',d*.47,.02,-.22);arm.rotation.x=Math.PI/2;arm.rotation.z=-d*.45}tube(.018,.018,.14,'#3a2b35',0,.03,0).rotation.z=Math.PI/2}
+if(w=='hat'){g.position.set(.12,2.0,.28);g.rotation.z=-.2;tube(.44,.44,.04,'#2b2430',0,0,0);tube(.25,.28,.38,'#2b2430',0,.2,0);tube(.287,.287,.08,'#e0314b',0,.07,0)}
+if(w=='crown'){g.position.set(0,2.02,.34);g.rotation.x=.15;add5(new THREE.CylinderGeometry(.27,.24,.16,32,1,true),'#ffcc33',0,0,0,.8);ring(.245,.025,'#ffcc33',0,-.08,0,.8).rotation.x=Math.PI/2;for(let i=0;i<6;i++){const a=i*Math.PI/3,x=Math.sin(a)*.26,z=Math.cos(a)*.26;add5(new THREE.ConeGeometry(.07,.18,4),'#ffcc33',x,.16,z,.8);ball(.035,'#fff6d8',x,.27,z,.4);ball(.04,i%2?'#3aa7e0':'#e0315f',x,0,z,.3)}}
+if(w=='cap'){g.position.set(0,1.73,.24);g.rotation.x=-.12;add5(new THREE.SphereGeometry(.54,32,16,0,Math.PI*2,0,Math.PI/2),'#3f7fd6').scale.y=.75;const br=add5(new THREE.CylinderGeometry(.36,.36,.035,32,1,false,-Math.PI/2,Math.PI),'#2f63ad',0,.02,.42);br.scale.z=1;ball(.05,'#ffffff',0,.42,0)}};
+// pet picker rendered from the 3D models
+const onb=onboard;onboard=()=>{onb();if(!window.THREE)return;const tiles=$('m').querySelectorAll('.tiles button');Object.keys(PETS).forEach((k,i)=>{const had=S.kind,c=S.cloth,wr=S.wear;S.kind=k;const u=snap('','');had?S.kind=had:delete S.kind;const svg=tiles[i]&&tiles[i].querySelector('svg');if(u&&svg)svg.outerHTML=`<img src="${u}" alt="${PETS[k][0]}" style="width:100%">`})};
+// profile photo next to the greeting
+const h0=V.หน้าแรก;V.หน้าแรก=()=>h0().replace('<h2',`<button onclick="go('ตั้งค่า')" aria-label="${T('รูปโปรไฟล์','Profile photo')}" style="padding:0;width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;font-size:24px;border:3px solid #fff">${S.pic?`<img src="${S.pic}" alt="" width="100%" height="100%">`:'👤'}</button><h2`);
+ME?draw():login();
+</script>
+<style>input,select,textarea{line-height:1.9;font-family:Mali,'Noto Sans Thai',sans-serif}input{padding:8px 14px;height:auto}input::placeholder{line-height:1.9}button,h2,h3{line-height:1.7}</style>
+<script>
+const st2=V.ตั้งค่า;V.ตั้งค่า=()=>st2()+`<footer style="text-align:center;font-size:12px;line-height:2">© 2027 Mochi Planner · ${T('สงวนลิขสิทธิ์','All rights reserved')}<br>${T('เวอร์ชัน','Version')} 1.0.0<br><a href="privacy.html">${T('นโยบายความเป็นส่วนตัว','Privacy policy')}</a><br>${T('ติดต่อเรา','Contact')}: <a href="mailto:rungphailin.siampp@gmail.com">rungphailin.siampp@gmail.com</a><br>${T('สัญญาอนุญาตโอเพนซอร์ส','Open-source licences')}: three.js (MIT, © three.js authors) · Mali (SIL OFL 1.1)</footer>`;
+ME&&draw();
+</script>
+</body></html>
